@@ -1,0 +1,23 @@
+model: mlx-community/Qwen3-4B-4bit
+data: data/training/lora-linked-2026-10-17/memory-smoke
+adapter_path: adapters/makeup-linked-memory-smoke-2026-10-17
+fine_tune_type: lora
+train: true
+test: true
+batch_size: 1
+max_seq_length: 2048
+learning_rate: 2.0e-05
+iters: 2
+num_layers: 4
+grad_checkpoint: true
+mask_prompt: true
+seed: 42
+steps_per_report: 1
+steps_per_eval: 1
+save_every: 2
+val_batches: 1
+test_batches: -1
+lora_parameters:
+  rank: 8
+  scale: 16
+  dropout: 0.0

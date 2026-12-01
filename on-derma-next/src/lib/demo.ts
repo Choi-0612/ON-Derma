@@ -1,0 +1,18 @@
+import type { Profile, Result, Product, ProductPreferences } from './types';
+import { productCategoryLabel } from './productCategories';
+export const demoProfile:Profile={concerns:['민감성','붉어짐'],primary_concern:'민감성',makeup_discomfort:'코 옆에 파운데이션이 끼고, 오후가 되면 볼이 들떠요.',skin_type:'건성',makeup_purpose:'데일리',tools:['퍼프'],excluded_ingredients:['향료'],product_category:null,budget:null};
+export function demoResult(profile:Profile):Result{
+ const p={...profile};
+ const excluded=p.excluded_ingredients.map(s=>s.replace(/\s/g,'').toLowerCase());
+ const choices=p.concerns.some(c=>['민감성','붉어짐'].includes(c))?['판테놀','세라마이드']:p.skin_type==='지성'?['글리세린','나이아신아마이드']:['세라마이드','글리세린'];
+ const names=choices.filter(n=>!excluded.some(e=>e&&n.replace(/\s/g,'').toLowerCase().includes(e)));
+ const why:Record<string,string>={판테놀:'보습·진정 제품에 자주 쓰이는 성분이에요. 붉어지기 쉬운 날, 베이스 전 보습 단계에서 찾아보세요.',세라마이드:'피부 장벽 보습 제품에 많이 들어가요. 오후에 볼이 들뜬다면 보습제 단계에서 확인해 보세요.',글리세린:'수분을 붙잡아 두는 기본 보습 성분이에요. 가벼운 제형에서도 흔히 쓰여요.',나이아신아마이드:'유분·톤 관리 제품에 자주 들어가요. 처음이라면 낮은 함량부터 써 보세요.'};
+ const ingredients=names.map(name=>({name,reason:`${why[name]||'보습 단계에서 참고할 수 있는 성분이에요.'} (예시 설명)`,evidence_ids:['demo-01']}));
+ return {profile:p,guide:{profile_summary:`‘${p.primary_concern}’ 고민, ${p.skin_type} 피부, ${p.makeup_purpose} 목적을 화면에 반영한 예시 가이드입니다. 실제 로컬 모델은 실행되지 않았습니다.`,makeup_steps:[{title:'가볍게 피부 준비하기',method:`${p.skin_type} 응답을 참고하는 화면 예시예요. 세안 후 익숙한 보습제를 얇게 펴 바르고 충분히 흡수시켜 주세요. 자극이나 불편함이 있으면 사용을 중단하세요.`,evidence_ids:['demo-01']},{title:'얇은 베이스부터 시작하기',method:`선택한 ${p.tools.join('·')}를 사용하는 가이드 예시예요. 소량의 베이스를 얇게 펴 바르고, 필요한 부위에만 조금 더해 보세요.`,evidence_ids:['demo-01']},{title:'필요한 부위만 마무리하기',method:`‘${p.makeup_discomfort}’라는 입력을 다시 확인하는 단계예요. 실제 해결 방법을 분석한 결과가 아니므로 개인화된 조언으로 사용하지 마세요.`,evidence_ids:['demo-01']}],care_goals:['입력 내용 확인','가이드 화면 체험'],ingredient_candidates:ingredients,limitations:['데모는 기능과 디자인을 확인하기 위한 예시이며 실제 AI 분석·의학적 진단·검증된 제품 추천이 아닙니다.','성분 포함 여부만으로 안전성이나 개인 적합성을 판단할 수 없습니다.','불편함이 지속되거나 피부 질환이 의심되면 의료 전문가와 상담하세요.']},products:[],product_lists:{ingredients:[],oliveyoung:[]},product_notice:'가상 제품입니다. 실제 판매 제품·가격·순위·재고와 무관하며 구매 링크를 제공하지 않습니다.',evidence:[{record_id:'demo-01',dataset:'demo',question:'화면 체험용 예시 자료',answer:'사용자가 선택한 응답을 화면에 연결하는 규칙 기반 데모입니다. 의학적 근거 자료나 모델 추론 결과가 아닙니다.',sources:[],quality_status:'demo'}]};
+}
+export function demoProducts(result:Result,prefs:ProductPreferences):Result{
+ const names=result.guide.ingredient_candidates.map(i=>i.name);
+ const prices=[18000,24000,32000];
+ const products:Product[]=names.length?prices.filter(price=>prefs.budget===null||price<=prefs.budget).map((price,i)=>({id:`demo-${prefs.product_category}-${i}`,name:`예시 ${productCategoryLabel(prefs.product_category)} ${String.fromCharCode(65+i)}`,brand:'ON.Derma 데모',category:prefs.product_category,status:'collected',volume:'50 mL',variant:'가상 제품',price,image_url:'',oliveyoung_url:'',checked_at:'',ingredients_raw:(i===1?names.slice(0,1):names).join(', '),ingredient_source_url:'',oliveyoung_rank:null,ranking_checked_at:null,matched_count:i===1?Math.min(1,names.length):names.length,recommended_count:names.length,matched_ingredients:i===1?result.guide.ingredient_candidates.slice(0,1):result.guide.ingredient_candidates,reason:[`예산 안에서 추천 성분 ${names.length}개를 모두 담은 예시예요.`,'추천 성분 중 1개만 담긴 예시예요. 차이를 비교해 보세요.',`가격대가 높은 대신 추천 성분 ${names.length}개를 모두 담은 예시예요.`][i]})):[];
+ return {...result,profile:{...result.profile,...prefs},products,product_lists:{ingredients:products.filter(p=>p.matched_count===p.recommended_count),oliveyoung:products},ingredient_coverage:names.map(name=>{const n=products.filter(p=>p.matched_ingredients.some(m=>m.name===name)).length;return {name,status:n?'matched':'unavailable',message:n?`제품 ${n}개에 포함`:'현재 예시 조건에 없음',eligible_count:n,shown_count:n};})};
+}

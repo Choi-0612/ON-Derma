@@ -1,0 +1,11 @@
+{
+  "source": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma/data/processed",
+  "output": "data/processed-details-2026-10-18",
+  "counts": {
+    "knowledge.jsonl": 16124,
+    "skincare_records": 8898,
+    "with_explanations": 8894,
+    "heldout.jsonl": 1805
+  },
+  "policy": "Original answer, ID, group, quality, content hash and split unchanged. Added dataset-authored explanation sections are not independently verified efficacy claims."
+}

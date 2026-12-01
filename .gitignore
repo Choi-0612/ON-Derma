@@ -1,0 +1,36 @@
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python / Backend
+.venv/
+.bootstrap/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+
+# Node / Next.js Frontend
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Large Runtime Assets (managed via GitHub Releases / Hugging Face)
+on-derma-gemma-ui/models/
+on-derma-gemma-ui/adapters/
+on-derma-gemma-ui/storage/
+on-derma-gemma-ui/data/backups/
+on-derma-gemma-ui/data/raw/
+on-derma-gemma-ui/data/reports/
+on-derma-gemma-ui/data/sft/
+on-derma-gemma-ui/data/experiments/
+on-derma-gemma-ui/data/training/
+on-derma-gemma-ui/data/evaluation/results/

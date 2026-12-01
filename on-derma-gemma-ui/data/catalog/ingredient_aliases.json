@@ -1,0 +1,24 @@
+{
+  "panthenol": ["판테놀", "Panthenol"],
+  "niacinamide": ["나이아신아마이드", "Niacinamide"],
+  "glycerin": ["글리세린", "Glycerin"],
+  "sodium_hyaluronate": ["소듐하이알루로네이트", "Sodium Hyaluronate"],
+  "hyaluronic_acid": ["하이알루로닉애씨드", "히알루론산", "Hyaluronic Acid"],
+  "allantoin": ["알란토인", "Allantoin"],
+  "ceramide_np": ["세라마이드엔피", "Ceramide NP"],
+  "squalane": ["스쿠알란", "Squalane"],
+  "centella_asiatica_extract": ["병풀추출물", "Centella Asiatica Extract"],
+  "madecassoside": ["마데카소사이드", "Madecassoside"],
+  "salicylic_acid": ["살리실릭애씨드", "살리실산", "Salicylic Acid", "살리실산(BHA)", "살리실릭애씨드(BHA)"],
+  "retinol": ["레티놀", "Retinol"],
+  "ascorbic_acid": ["아스코빅애씨드", "아스코르빈산", "Ascorbic Acid"],
+  "adenosine": ["아데노신", "Adenosine"],
+  "bakuchiol": ["바쿠치올", "Bakuchiol"],
+  "tocopherol": ["토코페롤", "Tocopherol"],
+  "betaine": ["베타인", "Betaine"],
+  "fragrance": ["향료", "Fragrance", "Parfum"],
+  "ethanol": ["에탄올", "Ethanol", "Alcohol"],
+  "alcohol_denat": ["변성알코올", "Alcohol Denat."],
+  "water": ["정제수", "Water", "Aqua"]
+}
+

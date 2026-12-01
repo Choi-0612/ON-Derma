@@ -1,0 +1,23 @@
+model: mlx-community/Qwen3-4B-4bit
+data: data/training/lora-aligned-2026-10-18/sft
+adapter_path: adapters/makeup-aligned-2026-10-18
+fine_tune_type: lora
+train: true
+test: true
+batch_size: 1
+max_seq_length: 2560
+learning_rate: 2.0e-05
+iters: 3767
+num_layers: 4
+grad_checkpoint: true
+mask_prompt: true
+seed: 42
+steps_per_report: 10
+steps_per_eval: 200
+save_every: 200
+val_batches: 10
+test_batches: -1
+lora_parameters:
+  rank: 8
+  scale: 16
+  dropout: 0.0

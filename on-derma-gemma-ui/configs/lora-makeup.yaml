@@ -1,0 +1,24 @@
+# Apple Silicon 16GB에서 시작할 설정. 측정 후 조정합니다.
+model: mlx-community/Qwen3-4B-4bit
+data: data/sft
+adapter_path: adapters/makeup
+fine_tune_type: lora
+train: true
+test: true
+batch_size: 1
+max_seq_length: 1024
+learning_rate: 0.0001
+iters: 300
+num_layers: 4
+grad_checkpoint: true
+mask_prompt: true
+seed: 42
+steps_per_report: 10
+steps_per_eval: 50
+save_every: 100
+val_batches: 25
+test_batches: -1
+lora_parameters:
+  rank: 8
+  scale: 16
+  dropout: 0.0

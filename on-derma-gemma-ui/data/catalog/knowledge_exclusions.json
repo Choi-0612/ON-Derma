@@ -1,0 +1,12 @@
+{
+  "skincare:COT_RED_F_O40_08498": {
+    "reason": "기재된 DOI는 흑색구진성 피부증의 CO2 레이저 치료 논문이며, PMID는 광촉매 연구로 홍조·판테놀·나이아신아마이드·병풀 설명의 근거와 불일치.",
+    "verified_on": "2026-10-10",
+    "source_urls": ["https://pubmed.ncbi.nlm.nih.gov/31990432/", "https://pubmed.ncbi.nlm.nih.gov/30039589/"]
+  },
+  "skincare:COT_SEN_M_O30_08592": {
+    "reason": "기재된 DOI는 데옥시콜산 주사 약동학 연구이며, PMID는 노인 간호 교육 연구로 민감성·판테놀·마데카소사이드 설명의 근거와 불일치.",
+    "verified_on": "2026-10-10",
+    "source_urls": ["https://onlinelibrary.wiley.com/doi/10.1111/jocd.12122", "https://pubmed.ncbi.nlm.nih.gov/28707743/"]
+  }
+}

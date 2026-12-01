@@ -1,0 +1,29 @@
+[
+  {
+    "record_id": "makeup:검수한실제기록ID로교체",
+    "profile": {
+      "concerns": ["붉어짐"],
+      "primary_concern": "붉어짐",
+      "makeup_discomfort": "붉은 기를 자연스럽게 가리고 싶어요",
+      "skin_type": "복합성",
+      "makeup_purpose": "데일리",
+      "tools": ["퍼프"],
+      "product_category": "cream",
+      "budget": 30000,
+      "excluded_ingredients": ["향료"]
+    },
+    "guide": {
+      "profile_summary": "문진 조건 요약으로 교체",
+      "makeup_steps": [
+        {
+          "title": "검수한 단계명으로 교체",
+          "method": "퍼프를 사용하는 검수한 방법으로 교체",
+          "evidence_ids": ["makeup:검수한실제기록ID로교체"]
+        }
+      ],
+      "care_goals": [],
+      "ingredient_candidates": [],
+      "limitations": []
+    }
+  }
+]

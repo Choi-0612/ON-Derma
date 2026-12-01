@@ -1,0 +1,352 @@
+{
+  "method": "built-in image_gen",
+  "revision": "subtle-skin-cues-v4",
+  "transparent_background": true,
+  "asset_directory": "frontend/src/assets/skin-types",
+  "visual_rules": {
+    "D": "Dry tendency: show a cozy moisturizer jar or cream tube, with a tiny cream dab on a paw. Keep the face clean and matte: NO peeling flakes, cracked texture, rough patches or beige lesions.",
+    "O": "Oil tendency: suggest fresh lightweight skincare using a little aqua lotion bottle and ONE very small white glint near the upper cheek. Keep the natural face color: NO yellow paint anywhere on the face, NO T-zone shape, NO broad forehead or nose highlight.",
+    "S": "Sensitive tendency: a SOFT pale-pink cheek tint and two short delicate blush strokes, ordinary adorable cartoon blush, not red irritation or rash.",
+    "R": "Low reactivity: calm natural-colored cheeks, no broad pink blush or redness.",
+    "P": "Pigment tendency: only THREE tiny PALE TAN freckle dots together on one cheek, each smaller than one quarter of an eye. Low contrast and delicate, no dark blotch, no pigment patch, no large dots.",
+    "N": "Low pigment: clean cheek with no added brown freckles or pigment marks.",
+    "W": "Wrinkle tendency: keep the same youthful round cute face as the reference, add only ONE short thin light-taupe crow's-foot accent at EACH outer eye corner, TWO tiny lines in total. Use subtle gentle accents, not an elderly makeover. NO forehead wrinkle, NO smile folds, NO under-eye bags, NO gray/white eyebrows, NO gray hair, NO drooping face.",
+    "T": "Smooth tendency: smooth cute face, no wrinkle accents, no forehead lines, no gray eyebrows."
+  },
+  "images": [
+    {
+      "code": "DRNT",
+      "file": "cozy_soft_dog.png",
+      "subject": "cream puppy with long floppy ears and blue towel head wrap",
+      "props": "holding a pale-blue moisturizer jar; replace the washing basin with moisturizer to keep the face clear",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: cream puppy with long floppy ears and blue towel head wrap.\nProps: holding a pale-blue moisturizer jar; replace the washing basin with moisturizer to keep the face clear. Keep props low, no busy decorations, no flames.\nSubtle type cues for DRNT:\nDry tendency: show a cozy moisturizer jar or cream tube, with a tiny cream dab on a paw. Keep the face clean and matte: NO peeling flakes, cracked texture, rough patches or beige lesions.\nLow reactivity: calm natural-colored cheeks, no broad pink blush or redness.\nLow pigment: clean cheek with no added brown freckles or pigment marks.\nSmooth tendency: smooth cute face, no wrinkle accents, no forehead lines, no gray eyebrows.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-3a64725d-155c-4875-b6d0-e1752ac515ef.png",
+      "visual_review": "거친 각질·피부 패치·주름 없이 깨끗한 얼굴. 손끝 크림과 보습 크림 소품으로 건조 경향을 부드럽게 표현한 것 확인.",
+      "width": 1298,
+      "height": 1212,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/cozy_soft_dog.png"
+      ],
+      "reference_sha256": "56ffb8d5024c606f793f4b01afe9f646666a156f9b91a5e1ad60dc887f746859",
+      "name": "보송포근 가나디",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/cozy_soft_dog.png",
+      "sha256": "96328831ef37a3609a8884f48e3f710ff2c68c50e5f881f35de679f9e36cb885",
+      "replaces_sha256": "fdbb172f1d82eeb0fee63b0381d909a2c97e01b2cd03d208993c386c194f3d76"
+    },
+    {
+      "code": "DRNW",
+      "file": "moisture_otter.png",
+      "subject": "warm light-brown otter with small round ears, cream muzzle, long rounded tail, mint towel wrap",
+      "props": "cradling a blue moisturizer jar",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: warm light-brown otter with small round ears, cream muzzle, long rounded tail, mint towel wrap.\nProps: cradling a blue moisturizer jar. Keep props low, no busy decorations, no flames.\nSubtle type cues for DRNW:\nDry tendency: show a cozy moisturizer jar or cream tube, with a tiny cream dab on a paw. Keep the face clean and matte: NO peeling flakes, cracked texture, rough patches or beige lesions.\nLow reactivity: calm natural-colored cheeks, no broad pink blush or redness.\nLow pigment: clean cheek with no added brown freckles or pigment marks.\nWrinkle tendency: keep the same youthful round cute face as the reference, add only ONE short thin light-taupe crow's-foot accent at EACH outer eye corner, TWO tiny lines in total. Use subtle gentle accents, not an elderly makeover. NO forehead wrinkle, NO smile folds, NO under-eye bags, NO gray/white eyebrows, NO gray hair, NO drooping face.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-9807cf4d-c440-48a7-8822-8b9d93c9d925.png",
+      "visual_review": "거친 각질·피부 패치와 이마/입가 주름·회색 눈썹 없음. 보습 크림과 손끝 크림, 짧고 연한 눈가 잔선으로 완화된 인상 확인.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/moisture_otter.png"
+      ],
+      "reference_sha256": "8092308722fdea81c116ddc2a4462d4adaa2d8366eb9df7647ac7797ff268e8d",
+      "name": "보습차곡 수달",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/moisture_otter.png",
+      "sha256": "365c742defcbf9f1b6715f7ad9765f2231ab76d089b9b864e135f12195fd3134",
+      "replaces_sha256": "1d483fd118a2837ac79fd800c55db33bb28d209bf60c2d4180828a83aab0ede5"
+    },
+    {
+      "code": "DSNT",
+      "file": "calm_down_cat.png",
+      "subject": "cream kitten with pink triangular ears and curled tail",
+      "props": "sitting on peach cushion holding a mint moisturizer tube; remove cucumber slices from the face so cheeks are visible",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: cream kitten with pink triangular ears and curled tail.\nProps: sitting on peach cushion holding a mint moisturizer tube; remove cucumber slices from the face so cheeks are visible. Keep props low, no busy decorations, no flames.\nSubtle type cues for DSNT:\nDry tendency: show a cozy moisturizer jar or cream tube, with a tiny cream dab on a paw. Keep the face clean and matte: NO peeling flakes, cracked texture, rough patches or beige lesions.\nSensitive tendency: a SOFT pale-pink cheek tint and two short delicate blush strokes, ordinary adorable cartoon blush, not red irritation or rash.\nLow pigment: clean cheek with no added brown freckles or pigment marks.\nSmooth tendency: smooth cute face, no wrinkle accents, no forehead lines, no gray eyebrows.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-2493bc55-46a8-412b-ac56-92ce5d64f9e3.png",
+      "visual_review": "넓고 붉은 자극 표현·각질·주름 없음. 옅은 볼빛, 보습 튜브와 손끝 크림으로 완화된 것 확인.",
+      "width": 1298,
+      "height": 1212,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/calm_down_cat.png"
+      ],
+      "reference_sha256": "8ad7750a660baa347c0aed1e19293141eb248e0bb8880539fbdd7a06fc796332",
+      "name": "진정포근 냥이",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/calm_down_cat.png",
+      "sha256": "5fe5764a4bee979d0516bcba70e9859119c8040b38454eac9698fd218fe4fa3b",
+      "replaces_sha256": "c42b161ef408c455b1b6a368896fe9ec8bb9b9b1ce39cdc45e83a0b5197a0e46"
+    },
+    {
+      "code": "DSNW",
+      "file": "gentle_koala.png",
+      "subject": "pale-gray koala with large fluffy round ears and dark oval nose",
+      "props": "sitting on peach cushion hugging a mint moisturizer tube; remove cucumber slices so cheeks are fully visible",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: pale-gray koala with large fluffy round ears and dark oval nose.\nProps: sitting on peach cushion hugging a mint moisturizer tube; remove cucumber slices so cheeks are fully visible. Keep props low, no busy decorations, no flames.\nSubtle type cues for DSNW:\nDry tendency: show a cozy moisturizer jar or cream tube, with a tiny cream dab on a paw. Keep the face clean and matte: NO peeling flakes, cracked texture, rough patches or beige lesions.\nSensitive tendency: a SOFT pale-pink cheek tint and two short delicate blush strokes, ordinary adorable cartoon blush, not red irritation or rash.\nLow pigment: clean cheek with no added brown freckles or pigment marks.\nWrinkle tendency: keep the same youthful round cute face as the reference, add only ONE short thin light-taupe crow's-foot accent at EACH outer eye corner, TWO tiny lines in total. Use subtle gentle accents, not an elderly makeover. NO forehead wrinkle, NO smile folds, NO under-eye bags, NO gray/white eyebrows, NO gray hair, NO drooping face.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-5e0a67d3-49d0-4732-9554-17459bea2ab5.png",
+      "visual_review": "회색 눈썹·이마/입가 주름·각질 제거. 옅은 볼빛, 작은 눈가 잔선, 보습 튜브와 손끝 크림으로 부드러워진 인상 확인.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/gentle_koala.png"
+      ],
+      "reference_sha256": "d37bfa9d14d898ddaac07415118657d33558d3a713d2cd0af40046ae8b5291c4",
+      "name": "토닥보호 코알라",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/gentle_koala.png",
+      "sha256": "281aa4e9e0c5809c808c269dc13ce070bd72d93e8cec960515d91d130f6149e1",
+      "replaces_sha256": "7b8c0ab12000dcd1e83aea51283a2f5e3c31f78ab3be5b6d11e0a030e5abcdf3"
+    },
+    {
+      "code": "DRPT",
+      "file": "ingredient_explorer_squirrel.png",
+      "subject": "warm caramel squirrel with large curled bushy tail and tiny ears",
+      "props": "holding a cream moisturizer pot and small folded lemon sun umbrella; remove glasses and magnifying glass",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: warm caramel squirrel with large curled bushy tail and tiny ears.\nProps: holding a cream moisturizer pot and small folded lemon sun umbrella; remove glasses and magnifying glass. Keep props low, no busy decorations, no flames.\nSubtle type cues for DRPT:\nDry tendency: show a cozy moisturizer jar or cream tube, with a tiny cream dab on a paw. Keep the face clean and matte: NO peeling flakes, cracked texture, rough patches or beige lesions.\nLow reactivity: calm natural-colored cheeks, no broad pink blush or redness.\nPigment tendency: only THREE tiny PALE TAN freckle dots together on one cheek, each smaller than one quarter of an eye. Low contrast and delicate, no dark blotch, no pigment patch, no large dots.\nSmooth tendency: smooth cute face, no wrinkle accents, no forehead lines, no gray eyebrows.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-1593d49b-038c-4c59-af41-dd6a1b0c8948.png",
+      "visual_review": "거친 각질·큰 갈색 자국·노화 주름 없음. 작은 갈색 점 세 개와 보습 소품, 매끈한 얼굴 확인.",
+      "width": 1298,
+      "height": 1212,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/ingredient_explorer_squirrel.png"
+      ],
+      "reference_sha256": "b7a3b64f8d34eeed74a5b8e688946fd171ff04af6c9af7dba689c0d91666b2cf",
+      "name": "맑음도토리 다람쥐",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/ingredient_explorer_squirrel.png",
+      "sha256": "f4210fa632d21ebf115213fa4131505f4c65e082ddb0c3675d1f8e076570fcd6",
+      "replaces_sha256": "8232e28590d719daecd991c282f9c43265ed3e89be0cc9f51e56ba0c0915c29a"
+    },
+    {
+      "code": "DRPW",
+      "file": "sun_guard_hedgehog.png",
+      "subject": "round tan hedgehog with scalloped back spines and cream face",
+      "props": "holding a little lemon sun umbrella and moisturizer tube",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: round tan hedgehog with scalloped back spines and cream face.\nProps: holding a little lemon sun umbrella and moisturizer tube. Keep props low, no busy decorations, no flames.\nSubtle type cues for DRPW:\nDry tendency: show a cozy moisturizer jar or cream tube, with a tiny cream dab on a paw. Keep the face clean and matte: NO peeling flakes, cracked texture, rough patches or beige lesions.\nLow reactivity: calm natural-colored cheeks, no broad pink blush or redness.\nPigment tendency: only THREE tiny PALE TAN freckle dots together on one cheek, each smaller than one quarter of an eye. Low contrast and delicate, no dark blotch, no pigment patch, no large dots.\nWrinkle tendency: keep the same youthful round cute face as the reference, add only ONE short thin light-taupe crow's-foot accent at EACH outer eye corner, TWO tiny lines in total. Use subtle gentle accents, not an elderly makeover. NO forehead wrinkle, NO smile folds, NO under-eye bags, NO gray/white eyebrows, NO gray hair, NO drooping face.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-313721f1-8fdd-425f-8ec3-21bb79e3aac7.png",
+      "visual_review": "노란 T존·거친 각질·짙은 얼룩·이마/입가 주름·회색 눈썹 없음. 작은 점 세 개와 짧은 눈가 잔선, 추가 팔을 제거한 두 앞발 포즈 확인.",
+      "refinements": [
+        {
+          "prompt": "Use case: precise-object-edit. Edit this exact transparent mascot PNG. Correct ONLY the extra arm/paw: this hedgehog must have exactly TWO front paws. One front paw holds the yellow umbrella; the other holds the mint moisturizer jar. REMOVE the additional central raised paw and its dab of cream entirely, filling that small area with the same clean cream-colored belly/face. Keep both existing foot paws, the same pose, whole animal, umbrella, jar, three tiny pale cheek freckles, very light short eye-corner lines, natural smooth face, warm pastel colors, thick hand-drawn outline and transparency exactly as they are. Do not add facial wrinkles, colored T-zone, texture, spots, or any other element. No words, no watermark. Real transparent background.",
+          "reference_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-44e524bb-957e-4096-9c8c-9ad326336b17.png",
+          "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-313721f1-8fdd-425f-8ec3-21bb79e3aac7.png"
+        }
+      ],
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/sun_guard_hedgehog.png"
+      ],
+      "reference_sha256": "b19a45905746b1fa9a548861940f5a64ae8fd5c9d834abb9f334463fa164a8a9",
+      "name": "빛지킴 고슴도치",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/sun_guard_hedgehog.png",
+      "sha256": "88d4ee933edcf5ad305411d93d8b6868fdf77e293c5897fca67b3c4905493e79",
+      "replaces_sha256": "367ece01f247b8dd68c94824142ab12665fe656f615fcc3d33328e3383e63408"
+    },
+    {
+      "code": "DSPT",
+      "file": "barrier_guard_bear.png",
+      "subject": "round cream bear with pink inner ears and mint cape",
+      "props": "holding a blue water-drop shield and cream moisturizer jar; shield is low so face stays fully visible",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: round cream bear with pink inner ears and mint cape.\nProps: holding a blue water-drop shield and cream moisturizer jar; shield is low so face stays fully visible. Keep props low, no busy decorations, no flames.\nSubtle type cues for DSPT:\nDry tendency: show a cozy moisturizer jar or cream tube, with a tiny cream dab on a paw. Keep the face clean and matte: NO peeling flakes, cracked texture, rough patches or beige lesions.\nSensitive tendency: a SOFT pale-pink cheek tint and two short delicate blush strokes, ordinary adorable cartoon blush, not red irritation or rash.\nPigment tendency: only THREE tiny PALE TAN freckle dots together on one cheek, each smaller than one quarter of an eye. Low contrast and delicate, no dark blotch, no pigment patch, no large dots.\nSmooth tendency: smooth cute face, no wrinkle accents, no forehead lines, no gray eyebrows.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-163328e1-8d37-4bfe-9556-35bf28efcd6d.png",
+      "visual_review": "넓은 붉은 자극·각질·큰 갈색 얼룩·주름 없음. 작은 옅은 점과 부드러운 볼선, 보습제·방패로 편안해진 얼굴 확인.",
+      "width": 1298,
+      "height": 1212,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/barrier_guard_bear.png"
+      ],
+      "reference_sha256": "4a8dc4cf6f1e304bf3741abc9b9222efbe6dc59e13aff6679854b0d576389459",
+      "name": "포근방패 곰",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/barrier_guard_bear.png",
+      "sha256": "0835a908fc53809ab3e976d83ae9933918e9036d94a7e60f1f10971965b2c8a2",
+      "replaces_sha256": "b39196633b4967d524961fc3e91f37f04789aa8e95f8842a14114319a50bfcef"
+    },
+    {
+      "code": "DSPW",
+      "file": "barrier_panda.png",
+      "subject": "cream panda with charcoal ears and panda eye patches, mint cape",
+      "props": "holding a blue water-drop shield and cream moisturizer jar, shield low so cheeks are fully visible",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: cream panda with charcoal ears and panda eye patches, mint cape.\nProps: holding a blue water-drop shield and cream moisturizer jar, shield low so cheeks are fully visible. Keep props low, no busy decorations, no flames.\nSubtle type cues for DSPW:\nDry tendency: show a cozy moisturizer jar or cream tube, with a tiny cream dab on a paw. Keep the face clean and matte: NO peeling flakes, cracked texture, rough patches or beige lesions.\nSensitive tendency: a SOFT pale-pink cheek tint and two short delicate blush strokes, ordinary adorable cartoon blush, not red irritation or rash.\nPigment tendency: only THREE tiny PALE TAN freckle dots together on one cheek, each smaller than one quarter of an eye. Low contrast and delicate, no dark blotch, no pigment patch, no large dots.\nWrinkle tendency: keep the same youthful round cute face as the reference, add only ONE short thin light-taupe crow's-foot accent at EACH outer eye corner, TWO tiny lines in total. Use subtle gentle accents, not an elderly makeover. NO forehead wrinkle, NO smile folds, NO under-eye bags, NO gray/white eyebrows, NO gray hair, NO drooping face.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-ccb06cac-f71c-4d81-aa87-e150d798de9a.png",
+      "visual_review": "회색 눈썹·이마/입가 주름·각질·짙은 자국 없음. 옅은 점 세 개와 작은 눈가 잔선, 보습 소품과 옅은 볼빛 확인.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/barrier_panda.png"
+      ],
+      "reference_sha256": "796115fb50401e9cebbb91b7f1193755bd3422b1371a11d3619bb11f3ae767c9",
+      "name": "든든보호 판다",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/barrier_panda.png",
+      "sha256": "192ba26f488a72b646906137bd1e8f408d763b0b62a616535d79fdc2cb7e26ad",
+      "replaces_sha256": "0284e7a9239bbc4bd26254ba27bf2c5008f21b0d76d29f0e29839e7ddeebbcfb"
+    },
+    {
+      "code": "ORNT",
+      "file": "dewy_serum_bunny.png",
+      "subject": "white baby rabbit with long upright pink-lined ears and pink spa headband",
+      "props": "holding a small aqua lightweight lotion bottle; remove large mirror frame to show face clearly",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: white baby rabbit with long upright pink-lined ears and pink spa headband.\nProps: holding a small aqua lightweight lotion bottle; remove large mirror frame to show face clearly. Keep props low, no busy decorations, no flames.\nSubtle type cues for ORNT:\nOil tendency: suggest fresh lightweight skincare using a little aqua lotion bottle and ONE very small white glint near the upper cheek. Keep the natural face color: NO yellow paint anywhere on the face, NO T-zone shape, NO broad forehead or nose highlight.\nLow reactivity: calm natural-colored cheeks, no broad pink blush or redness.\nLow pigment: clean cheek with no added brown freckles or pigment marks.\nSmooth tendency: smooth cute face, no wrinkle accents, no forehead lines, no gray eyebrows.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-25e1d72c-372b-481f-b256-c13423b18018.png",
+      "visual_review": "노란 T존·넓은 유분광·거친 질감·주름 없음. 자연스러운 흰 얼굴과 작은 흰 윤기, 가벼운 로션 소품 확인.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/dewy_serum_bunny.png"
+      ],
+      "reference_sha256": "51b2169349c5f713601042f4105816a29279c3ffce54dfd7d7f3ec601f95a3f4",
+      "name": "산뜻촉촉 토끼",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/dewy_serum_bunny.png",
+      "sha256": "bbda4a6cb4883f292ebadd8bec91b14eadefedf384e29b2fae8b22d052ed15c1",
+      "replaces_sha256": "82a579ed411b2c8cfb1127ede58dd6a3d43e1b877e89adca7b94aae8a3a50a21"
+    },
+    {
+      "code": "ORNW",
+      "file": "fresh_penguin.png",
+      "subject": "round pastel blue-gray penguin with cream face, yellow beak, pink spa headband",
+      "props": "holding an aqua lightweight lotion bottle; no cotton pad hiding face",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: round pastel blue-gray penguin with cream face, yellow beak, pink spa headband.\nProps: holding an aqua lightweight lotion bottle; no cotton pad hiding face. Keep props low, no busy decorations, no flames.\nSubtle type cues for ORNW:\nOil tendency: suggest fresh lightweight skincare using a little aqua lotion bottle and ONE very small white glint near the upper cheek. Keep the natural face color: NO yellow paint anywhere on the face, NO T-zone shape, NO broad forehead or nose highlight.\nLow reactivity: calm natural-colored cheeks, no broad pink blush or redness.\nLow pigment: clean cheek with no added brown freckles or pigment marks.\nWrinkle tendency: keep the same youthful round cute face as the reference, add only ONE short thin light-taupe crow's-foot accent at EACH outer eye corner, TWO tiny lines in total. Use subtle gentle accents, not an elderly makeover. NO forehead wrinkle, NO smile folds, NO under-eye bags, NO gray/white eyebrows, NO gray hair, NO drooping face.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-22033640-b8fd-495d-b6c0-77cd1f82ad0b.png",
+      "visual_review": "노란 T존·회색 눈썹·이마/입가 주름 없음. 작은 흰 윤기와 짧고 옅은 눈가 잔선, 매끈한 얼굴색 확인.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/fresh_penguin.png"
+      ],
+      "reference_sha256": "4acaa1743665e4365ef8078d90b8b2db463c55d5c00beff6b8e0e9c2253202ef",
+      "name": "차곡산뜻 펭귄",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/fresh_penguin.png",
+      "sha256": "cebdd700bb4cef88302d3a4022d09722fd9517f0e538d0ea4aeaf020bce3ba01",
+      "replaces_sha256": "258d26974703682be9efaebf743f123f1ac5a1b6678e608a9a25e8f3e463c299"
+    },
+    {
+      "code": "OSNT",
+      "file": "passionate_hamster.png",
+      "subject": "round pale-beige hamster with tiny ears and paws, white spa headband",
+      "props": "holding mint lightweight lotion bottle; remove flames, sweat and urgency marks",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: round pale-beige hamster with tiny ears and paws, white spa headband.\nProps: holding mint lightweight lotion bottle; remove flames, sweat and urgency marks. Keep props low, no busy decorations, no flames.\nSubtle type cues for OSNT:\nOil tendency: suggest fresh lightweight skincare using a little aqua lotion bottle and ONE very small white glint near the upper cheek. Keep the natural face color: NO yellow paint anywhere on the face, NO T-zone shape, NO broad forehead or nose highlight.\nSensitive tendency: a SOFT pale-pink cheek tint and two short delicate blush strokes, ordinary adorable cartoon blush, not red irritation or rash.\nLow pigment: clean cheek with no added brown freckles or pigment marks.\nSmooth tendency: smooth cute face, no wrinkle accents, no forehead lines, no gray eyebrows.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-5f4cd33a-67c8-41de-a89c-2fdb0252f4da.png",
+      "visual_review": "노란 T존·거친 피부·주름·색소 얼룩 없음. 작은 흰 윤기와 옅은 볼빛만 남기고, 크고 붉은 불꽃 배경을 제거한 편안한 컷아웃 확인.",
+      "refinements": [
+        {
+          "prompt": "Use case: precise-object-edit. Edit this exact transparent cartoon hamster image. Remove ONLY ALL the large pink/red FLAMES and the entire spiky fire silhouette behind the hamster, replacing that entire background decoration with true transparency. The actual hamster body, ears, headband, face, paws, feet and mint skincare bottle must stay exactly the same: preserve their pixels/appearance as closely as possible. Do not remove the hamster's rounded natural body outline. No replacement backdrop, no halo, no extra sparkles. Keep the natural clean beige face, small soft pink cheek blush, one tiny white cheek glint, original thick charcoal outline and friendly expression. No yellow T-zone, no facial wrinkles or age features, no words. One clean cutout mascot with real alpha transparent background.",
+          "reference_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-9d5f4f4f-7cba-4500-ae85-379d99d193c9.png",
+          "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-5f4cd33a-67c8-41de-a89c-2fdb0252f4da.png"
+        }
+      ],
+      "width": 1298,
+      "height": 1212,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/passionate_hamster.png"
+      ],
+      "reference_sha256": "8730bae5c8f8fea59e724d7b80b87825fcc9c161dfc9b60922bfd3947d068ace",
+      "name": "토닥토닥 햄찌",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/passionate_hamster.png",
+      "sha256": "2d5ad384f683a1b914956fa14f12e0b016ad5f009c8b9099c576d6284fc40c20",
+      "replaces_sha256": "a0baedbc80568e6467e5992fc031c0381d8686da454999966ea46144315dae8b"
+    },
+    {
+      "code": "OSNW",
+      "file": "comfort_lamb.png",
+      "subject": "fluffy cream lamb with scalloped wool, beige face, pink ears and mint spa headband",
+      "props": "holding aqua lightweight lotion bottle; remove hand mirror so facial features are unobstructed",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: fluffy cream lamb with scalloped wool, beige face, pink ears and mint spa headband.\nProps: holding aqua lightweight lotion bottle; remove hand mirror so facial features are unobstructed. Keep props low, no busy decorations, no flames.\nSubtle type cues for OSNW:\nOil tendency: suggest fresh lightweight skincare using a little aqua lotion bottle and ONE very small white glint near the upper cheek. Keep the natural face color: NO yellow paint anywhere on the face, NO T-zone shape, NO broad forehead or nose highlight.\nSensitive tendency: a SOFT pale-pink cheek tint and two short delicate blush strokes, ordinary adorable cartoon blush, not red irritation or rash.\nLow pigment: clean cheek with no added brown freckles or pigment marks.\nWrinkle tendency: keep the same youthful round cute face as the reference, add only ONE short thin light-taupe crow's-foot accent at EACH outer eye corner, TWO tiny lines in total. Use subtle gentle accents, not an elderly makeover. NO forehead wrinkle, NO smile folds, NO under-eye bags, NO gray/white eyebrows, NO gray hair, NO drooping face.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-f06a628e-33a7-4893-a6f5-249cedbc7a67.png",
+      "visual_review": "노란 T존·회색 눈썹·이마/입가 주름 없음. 작은 흰 윤기와 옅은 볼빛, 짧은 눈가 잔선만 남긴 매끈하고 편안한 얼굴 확인.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/comfort_lamb.png"
+      ],
+      "reference_sha256": "eb193c44457051f443c20631977a65d81aa61e87d657db8cd9761107adff7727",
+      "name": "편안보호 양",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/comfort_lamb.png",
+      "sha256": "48608a9dcf62cd19850011c826fdf10c5818ff64321de712810bfc4c5743a855",
+      "replaces_sha256": "35e293918452359b581b76bdf380edc3b0945a55a44769159b805ad6831c86ba"
+    },
+    {
+      "code": "ORPT",
+      "file": "routine_swan.png",
+      "subject": "cute white swan with a gracefully curved neck, pale lilac head contour and small yellow beak",
+      "props": "sitting upright holding an aqua lightweight lotion bottle and small folded lemon sun umbrella; remove crown, tea, table, plate, and bread",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: cute white swan with a gracefully curved neck, pale lilac head contour and small yellow beak.\nProps: sitting upright holding an aqua lightweight lotion bottle and small folded lemon sun umbrella; remove crown, tea, table, plate, and bread. Keep props low, no busy decorations, no flames.\nSubtle type cues for ORPT:\nOil tendency: suggest fresh lightweight skincare using a little aqua lotion bottle and ONE very small white glint near the upper cheek. Keep the natural face color: NO yellow paint anywhere on the face, NO T-zone shape, NO broad forehead or nose highlight.\nLow reactivity: calm natural-colored cheeks, no broad pink blush or redness.\nPigment tendency: only THREE tiny PALE TAN freckle dots together on one cheek, each smaller than one quarter of an eye. Low contrast and delicate, no dark blotch, no pigment patch, no large dots.\nSmooth tendency: smooth cute face, no wrinkle accents, no forehead lines, no gray eyebrows.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-e312d4da-24db-4115-8279-e9ce5df8db28.png",
+      "visual_review": "노란 T존·넓은 윤기 면·큰 갈색 자국·주름 없음. 작은 흰 윤기와 옅은 점 세 개, 자연스러운 보랏빛 얼굴 확인.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/routine_swan.png"
+      ],
+      "reference_sha256": "924505c37c03cff1045b50bf2f866c0d3a0f2256f2e3a05c79a146702dbccb56",
+      "name": "맑은빛 백조",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/routine_swan.png",
+      "sha256": "5e47be0270ead1e1d621e584c26ab1b38b2b657f08620cc6d58ee38b9323f5b6",
+      "replaces_sha256": "948816c46b9116412641ccfdb85a54fb824e9947246e05f7d935b9eb84507369"
+    },
+    {
+      "code": "ORPW",
+      "file": "sunny_deer.png",
+      "subject": "warm pastel caramel deer with cream muzzle and chest, tiny antler buds and mint wide-brim sun hat",
+      "props": "holding a peach sunscreen tube and an aqua lightweight lotion bottle; keep hat above eyebrows to show forehead",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: warm pastel caramel deer with cream muzzle and chest, tiny antler buds and mint wide-brim sun hat.\nProps: holding a peach sunscreen tube and an aqua lightweight lotion bottle; keep hat above eyebrows to show forehead. Keep props low, no busy decorations, no flames.\nSubtle type cues for ORPW:\nOil tendency: suggest fresh lightweight skincare using a little aqua lotion bottle and ONE very small white glint near the upper cheek. Keep the natural face color: NO yellow paint anywhere on the face, NO T-zone shape, NO broad forehead or nose highlight.\nLow reactivity: calm natural-colored cheeks, no broad pink blush or redness.\nPigment tendency: only THREE tiny PALE TAN freckle dots together on one cheek, each smaller than one quarter of an eye. Low contrast and delicate, no dark blotch, no pigment patch, no large dots.\nWrinkle tendency: keep the same youthful round cute face as the reference, add only ONE short thin light-taupe crow's-foot accent at EACH outer eye corner, TWO tiny lines in total. Use subtle gentle accents, not an elderly makeover. NO forehead wrinkle, NO smile folds, NO under-eye bags, NO gray/white eyebrows, NO gray hair, NO drooping face.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-5f8a130d-23c3-46fe-9329-33e203bd8755.png",
+      "visual_review": "노란 T존·회색 눈썹·이마/입가 주름 없음. 자연스러운 털 색과 작은 윤기·옅은 점 세 개·짧은 눈가 잔선 확인.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/sunny_deer.png"
+      ],
+      "reference_sha256": "ad5a07c264297d5e178f163292c1d32b969da6c6c8eee8c1a4f4a555588d21a2",
+      "name": "빛지킴 사슴",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/sunny_deer.png",
+      "sha256": "4ac85afe0b853ad651294c8e49ed373aca8e587799f5aa606f306377197b5475",
+      "replaces_sha256": "bdf351df6ce4acbaaa96ac5f85b509e3e0406725ac2246e5a75a6d3835dc7d72"
+    },
+    {
+      "code": "OSPT",
+      "file": "quick_fix_fox.png",
+      "subject": "pastel orange fox with pointed ears, cream broad muzzle, fluffy tail, white spa headband",
+      "props": "gently holding an aqua lightweight lotion bottle and peach sunscreen tube; remove clock and lightning",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: pastel orange fox with pointed ears, cream broad muzzle, fluffy tail, white spa headband.\nProps: gently holding an aqua lightweight lotion bottle and peach sunscreen tube; remove clock and lightning. Keep props low, no busy decorations, no flames.\nSubtle type cues for OSPT:\nOil tendency: suggest fresh lightweight skincare using a little aqua lotion bottle and ONE very small white glint near the upper cheek. Keep the natural face color: NO yellow paint anywhere on the face, NO T-zone shape, NO broad forehead or nose highlight.\nSensitive tendency: a SOFT pale-pink cheek tint and two short delicate blush strokes, ordinary adorable cartoon blush, not red irritation or rash.\nPigment tendency: only THREE tiny PALE TAN freckle dots together on one cheek, each smaller than one quarter of an eye. Low contrast and delicate, no dark blotch, no pigment patch, no large dots.\nSmooth tendency: smooth cute face, no wrinkle accents, no forehead lines, no gray eyebrows.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-4ce839c6-a1f9-417b-ab5b-cdb2ac15bc83.png",
+      "visual_review": "노란 T존·큰 색소 얼룩·주름 없음. 작은 흰 반짝임과 옅은 점 세 개, 단순한 볼선만 남긴 것 확인.",
+      "width": 1298,
+      "height": 1212,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/quick_fix_fox.png"
+      ],
+      "reference_sha256": "56aca23266d6e819d97c1a6183e9a98e4b9386a6bd3678f6031e599dcfbe4a02",
+      "name": "살금진정 여우",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/quick_fix_fox.png",
+      "sha256": "e29ec8bd50da3ded8ba715e2ab76c56da36996ac6cd11456c84f379a5e50c5d9",
+      "replaces_sha256": "470ab265b37410a3e671d7500d98930ba61bc9cabeb82bbc59474db090f737a9"
+    },
+    {
+      "code": "OSPW",
+      "file": "careful_raccoon.png",
+      "subject": "pale-gray raccoon with charcoal eye mask, rounded ears, striped tail, peach spa headband",
+      "props": "holding an aqua lightweight lotion bottle and peach sunscreen tube; paws low and face completely visible",
+      "prompt": "Use case: precise-object-edit.\nAsset: one transparent PNG skincare animal mascot.\nInput image 1: original clean mascot, EDIT TARGET and style reference.\nKeep this exact animal identity, color palette, thick round charcoal outline, large cute head, small body, cheerful expression and simple pastel sticker drawing style. Recreate its gentle original appeal. Change only the skincare props and TINY, tasteful facial details described below; skin-type cues must be secondary to a clean adorable face.\nAnimal: pale-gray raccoon with charcoal eye mask, rounded ears, striped tail, peach spa headband.\nProps: holding an aqua lightweight lotion bottle and peach sunscreen tube; paws low and face completely visible. Keep props low, no busy decorations, no flames.\nSubtle type cues for OSPW:\nOil tendency: suggest fresh lightweight skincare using a little aqua lotion bottle and ONE very small white glint near the upper cheek. Keep the natural face color: NO yellow paint anywhere on the face, NO T-zone shape, NO broad forehead or nose highlight.\nSensitive tendency: a SOFT pale-pink cheek tint and two short delicate blush strokes, ordinary adorable cartoon blush, not red irritation or rash.\nPigment tendency: only THREE tiny PALE TAN freckle dots together on one cheek, each smaller than one quarter of an eye. Low contrast and delicate, no dark blotch, no pigment patch, no large dots.\nWrinkle tendency: keep the same youthful round cute face as the reference, add only ONE short thin light-taupe crow's-foot accent at EACH outer eye corner, TWO tiny lines in total. Use subtle gentle accents, not an elderly makeover. NO forehead wrinkle, NO smile folds, NO under-eye bags, NO gray/white eyebrows, NO gray hair, NO drooping face.\nThe entire face should look comfortable and healthy, not a skin-condition chart or old-age caricature. Natural base face colors, no yellow face overlay, no T-shaped patch, no gritty texture, no peeling skin, no brown stains, no thick wrinkles, no gray eyebrows. Facial marks are few, small and low-contrast; preserve clear space across most of the face. Match the reference's friendly hand-drawn simplicity. Whole single character centered in square frame, paws/ears/tail fully included. Real transparent background with alpha. No words, labels, lettering, logo, watermark, border, or sheet.",
+      "generated_path": "/Users/choegyeongseob/.codex/generated_images/01a19009-3a1e-72f2-a09f-9a6178facc4f/exec-7c9eb0d7-b9a8-4dcc-b546-734aefb60c68.png",
+      "visual_review": "노란 T존·회색 눈썹·이마/입가 주름 없음. 작은 흰 윤기, 옅은 볼빛, 작은 갈색 점 3개와 짧은 눈가 잔선만 남아 원래의 귀여운 인상으로 완화된 것을 확인.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "reference_paths": [
+        "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/docs/assets/skin-type-character-references/careful_raccoon.png"
+      ],
+      "reference_sha256": "8d0df33b1d0d4e533d0f1687b8c2ec5d4f1a595d45c73407329095bd1269b76a",
+      "name": "조심조심 라쿤",
+      "saved_path": "/Users/choegyeongseob/Documents/ChatGPT/캡스톤디자인(SW)/on-derma-gemma/frontend/src/assets/skin-types/careful_raccoon.png",
+      "sha256": "92441d1d5b58e70335bdfffc9638f625ee0ec94ebf89e7f8c70f5e6c81033249",
+      "replaces_sha256": "8dfd1c3f5ac2dd7c08454d52e8a09a04d0ee3e5a1960975b16659cf8c5260b0a"
+    }
+  ]
+}

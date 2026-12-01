@@ -1,0 +1,23 @@
+model: mlx-community/Qwen3-4B-4bit
+data: data/training/lora-context-2026-10-18/sft-skin-checked
+adapter_path: adapters/makeup-context-pilot-2026-10-18
+fine_tune_type: lora
+train: true
+test: true
+batch_size: 1
+max_seq_length: 2560
+learning_rate: 5.0e-06
+iters: 300
+num_layers: 4
+grad_checkpoint: true
+mask_prompt: true
+seed: 42
+steps_per_report: 10
+steps_per_eval: 100
+save_every: 100
+val_batches: 10
+test_batches: 10
+lora_parameters:
+  rank: 8
+  scale: 16
+  dropout: 0.05

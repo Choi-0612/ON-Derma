@@ -1,0 +1,65 @@
+{
+  "repository": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN23-4th-3TEAM",
+  "commit": "fc0561c766aebaab4b2973e3cfae41c7511adf00",
+  "source_directory": "front/src/assets/skin_mbti",
+  "changes": "Original PNG references are archived unchanged. All 16 application characters were revised with image_gen to depict their four-axis result; this manifest describes the archived references only.",
+  "reference_directory": "docs/assets/skin-type-character-references",
+  "files": [
+    {
+      "file": "barrier_guard_bear.png",
+      "url": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN23-4th-3TEAM/fc0561c766aebaab4b2973e3cfae41c7511adf00/front/src/assets/skin_mbti/barrier_guard_bear.png",
+      "bytes": 169955,
+      "sha256": "4a8dc4cf6f1e304bf3741abc9b9222efbe6dc59e13aff6679854b0d576389459",
+      "git_blob_sha": "b92654080e8603eb7664f3c25e313deafd1d9dcf"
+    },
+    {
+      "file": "calm_down_cat.png",
+      "url": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN23-4th-3TEAM/fc0561c766aebaab4b2973e3cfae41c7511adf00/front/src/assets/skin_mbti/calm_down_cat.png",
+      "bytes": 210349,
+      "sha256": "8ad7750a660baa347c0aed1e19293141eb248e0bb8880539fbdd7a06fc796332",
+      "git_blob_sha": "d98ad49e11b09639720daff7dd974013ad2ce768"
+    },
+    {
+      "file": "cozy_soft_dog.png",
+      "url": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN23-4th-3TEAM/fc0561c766aebaab4b2973e3cfae41c7511adf00/front/src/assets/skin_mbti/cozy_soft_dog.png",
+      "bytes": 183771,
+      "sha256": "56ffb8d5024c606f793f4b01afe9f646666a156f9b91a5e1ad60dc887f746859",
+      "git_blob_sha": "f5329f48fa94ca916c81205d03b83e0ed5088c0c"
+    },
+    {
+      "file": "dewy_serum_bunny.png",
+      "url": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN23-4th-3TEAM/fc0561c766aebaab4b2973e3cfae41c7511adf00/front/src/assets/skin_mbti/dewy_serum_bunny.png",
+      "bytes": 218382,
+      "sha256": "51b2169349c5f713601042f4105816a29279c3ffce54dfd7d7f3ec601f95a3f4",
+      "git_blob_sha": "9a08fb52c4cc905a113378c285d59c08e035293b"
+    },
+    {
+      "file": "ingredient_explorer_squirrel.png",
+      "url": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN23-4th-3TEAM/fc0561c766aebaab4b2973e3cfae41c7511adf00/front/src/assets/skin_mbti/ingredient_explorer_squirrel.png",
+      "bytes": 252462,
+      "sha256": "b7a3b64f8d34eeed74a5b8e688946fd171ff04af6c9af7dba689c0d91666b2cf",
+      "git_blob_sha": "04d041a5249d0f3bc11d94d97c98dece67e95b67"
+    },
+    {
+      "file": "passionate_hamster.png",
+      "url": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN23-4th-3TEAM/fc0561c766aebaab4b2973e3cfae41c7511adf00/front/src/assets/skin_mbti/passionate_hamster.png",
+      "bytes": 184606,
+      "sha256": "8730bae5c8f8fea59e724d7b80b87825fcc9c161dfc9b60922bfd3947d068ace",
+      "git_blob_sha": "e0e9f6b2cff783902eb6406dab123a11706626dc"
+    },
+    {
+      "file": "quick_fix_fox.png",
+      "url": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN23-4th-3TEAM/fc0561c766aebaab4b2973e3cfae41c7511adf00/front/src/assets/skin_mbti/quick_fix_fox.png",
+      "bytes": 206801,
+      "sha256": "56aca23266d6e819d97c1a6183e9a98e4b9386a6bd3678f6031e599dcfbe4a02",
+      "git_blob_sha": "8c309badc53406eb380c24522c231b88d3bf0bcb"
+    },
+    {
+      "file": "routine_swan.png",
+      "url": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN23-4th-3TEAM/fc0561c766aebaab4b2973e3cfae41c7511adf00/front/src/assets/skin_mbti/routine_swan.png",
+      "bytes": 151477,
+      "sha256": "924505c37c03cff1045b50bf2f866c0d3a0f2256f2e3a05c79a146702dbccb56",
+      "git_blob_sha": "e0f50605da18e72e8d6cbabe72ff91c1ad5e89f0"
+    }
+  ]
+}

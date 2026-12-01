@@ -1,0 +1,11 @@
+{
+  "concerns": ["색소침착"],
+  "primary_concern": "색소침착",
+  "makeup_discomfort": "잡티를 자연스럽게 가리고 싶어요",
+  "skin_type": "복합성",
+  "makeup_purpose": "데일리",
+  "tools": ["퍼프"],
+  "product_category": "cream",
+  "budget": 30000,
+  "excluded_ingredients": ["향료"]
+}
