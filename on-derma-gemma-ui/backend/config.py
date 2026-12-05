@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     gemini_api_key: str = ''
     gemini_model: str = 'gemini-3.8-flash'
     secure_cookies: bool = False
+    email_auth_enabled: bool = True
     oauth_base_url: str = 'http://127.0.0.1:8010'
     frontend_base_url: str = ''
     kakao_client_id: str = ''

@@ -50,6 +50,7 @@ image = (
             "CLI_ENABLED": "true",
             "CLI_PROVIDER": "auto",
             "SECURE_COOKIES": "true",
+            "EMAIL_AUTH_ENABLED": "false",
         }
     )
     .add_local_dir(
@@ -108,7 +109,22 @@ class OnDermaService:
             sys.path.insert(0, "/app")
         from backend.main import create_app
 
-        self.fastapi_app = create_app(ai_enabled=True)
+        app_instance = create_app(ai_enabled=True)
+
+        @app_instance.middleware("http")
+        async def persist_auth_volume(request, call_next):
+            response = await call_next(request)
+            path = request.url.path
+            if path.startswith("/api/auth/") and (
+                path.endswith("/callback") or request.method in ("POST", "PATCH")
+            ):
+                try:
+                    storage_vol.commit()
+                except Exception:
+                    pass
+            return response
+
+        self.fastapi_app = app_instance
 
     @modal.asgi_app(label="on-derma-api")
     def web(self):

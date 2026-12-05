@@ -1,8 +1,18 @@
-import type { Job, Profile, Result, Session, ProductPreferences, SkinTypeResult, SkinTypeSubmission } from './types';
+import type { Job, Profile, Result, Session, ProductPreferences, SkinTypeResult, SkinTypeSubmission, User } from './types';
 export type Mode = 'demo' | 'live';
 export type SavedBsti = { result: SkinTypeResult; submission: SkinTypeSubmission; date: string };
 export function readSavedBsti(): SavedBsti | null { try { return JSON.parse(localStorage.getItem('on-derma-next:v1:bsti') || 'null'); } catch { return null; } }
 export function saveBsti(data: SavedBsti) { try { localStorage.setItem('on-derma-next:v1:bsti', JSON.stringify(data)); } catch {} }
+export const USER_CACHE_KEY = 'on-derma-next:v1:user';
+export const AUTH_EVENT = 'on-derma:auth-change';
+export function readCachedUser(): User | null { try { return JSON.parse(localStorage.getItem(USER_CACHE_KEY) || 'null'); } catch { return null; } }
+export function writeCachedUser(user: User | null) {
+  try {
+    if (user) localStorage.setItem(USER_CACHE_KEY, JSON.stringify(user));
+    else localStorage.removeItem(USER_CACHE_KEY);
+    window.dispatchEvent(new CustomEvent(AUTH_EVENT, { detail: user }));
+  } catch {}
+}
 export const emptyProfile: Profile = {concerns:[],primary_concern:'',makeup_discomfort:'',skin_type:'',makeup_purpose:'',tools:[],excluded_ingredients:[],product_category:null,budget:null};
 export class JobFailedError extends Error {}
 export class ApiError extends Error { constructor(public status:number,message:string){super(message);} }

@@ -129,6 +129,8 @@ def router(factory):
 
     @routes.post('/register', status_code=201)
     def register(payload: Registration, request: Request, response: Response):
+        if not settings.email_auth_enabled:
+            raise HTTPException(403, '이메일 회원가입 및 비밀번호 로그인은 보안상 비활성화되었습니다. 카카오 또는 Google 간편 로그인을 이용해 주세요.')
         try:
             with factory.begin() as db:
                 if db.scalar(select(User).where(User.email == payload.email)):
@@ -142,6 +144,8 @@ def router(factory):
 
     @routes.post('/login')
     def login(payload: Credentials, request: Request, response: Response):
+        if not settings.email_auth_enabled:
+            raise HTTPException(403, '이메일 회원가입 및 비밀번호 로그인은 보안상 비활성화되었습니다. 카카오 또는 Google 간편 로그인을 이용해 주세요.')
         with factory.begin() as db:
             user = db.scalar(select(User).where(User.email == payload.email))
             stored = user.password_hash if user and user.password_hash else unknown_hash

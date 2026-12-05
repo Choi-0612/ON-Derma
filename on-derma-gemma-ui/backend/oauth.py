@@ -24,7 +24,7 @@ PROVIDERS = {
     'google': {'name': '구글', 'authorize': 'https://accounts.google.com/o/oauth2/v2/auth', 'token': 'https://oauth2.googleapis.com/token'},
 }
 ERRORS = {
-    'unavailable': '간편 로그인을 준비 중입니다. 이메일 로그인으로 이용해 주세요.',
+    'unavailable': '간편 로그인을 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.',
     'origin': '로그인 주소가 변경되었습니다. 설정된 서비스 주소에서 다시 시도해 주세요.',
     'state': '로그인 요청이 만료되었거나 확인되지 않았습니다. 다시 시도해 주세요.',
     'cancelled': '간편 로그인이 취소되었습니다. 원할 때 다시 시작할 수 있어요.',

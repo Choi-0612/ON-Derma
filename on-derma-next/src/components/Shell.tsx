@@ -4,6 +4,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, Sparkles, X } from 'lucide-react';
 import { openSubscriptionModal, SubscriptionModal } from '@/components/SubscriptionModal';
+import { api, AUTH_EVENT, readCachedUser, storageKey, USER_CACHE_KEY, writeCachedUser, writeStore } from '@/lib/api';
+import type { AuthResponse, User } from '@/lib/types';
 
 export function Brand() {
   return (
@@ -16,11 +18,57 @@ export function Brand() {
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [loggingOut, setLoggingOut] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const close = () => {
     setOpen(false);
     btn.current?.focus();
   };
+
+  useEffect(() => {
+    setUser(readCachedUser());
+    const onAuth = (e: Event) => {
+      setUser((e as CustomEvent<User | null>).detail ?? readCachedUser());
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === USER_CACHE_KEY) setUser(readCachedUser());
+    };
+    window.addEventListener(AUTH_EVENT, onAuth);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(AUTH_EVENT, onAuth);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
+  useEffect(() => {
+    const c = new AbortController();
+    api<AuthResponse>('/auth/me', 'GET', undefined, c.signal)
+      .then(r => {
+        const next = r?.user ?? null;
+        setUser(next);
+        writeCachedUser(next);
+        if (r?.session_id) writeStore(storageKey('live', 'session'), r.session_id);
+      })
+      .catch(() => {});
+    return () => c.abort();
+  }, [path]);
+
+  async function handleLogout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await api('/auth/logout', 'POST');
+      setUser(null);
+      writeCachedUser(null);
+      writeStore(storageKey('live', 'session'), null);
+    } catch {
+      // ignore transient network error
+    } finally {
+      setLoggingOut(false);
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -58,13 +106,49 @@ export function Header() {
           >
             구독 요금제 (월 1,900원)
           </button>
-          <Link className="nav-login" href="/login" onClick={() => setOpen(false)}>로그인</Link>
+          {user ? (
+            <>
+              <Link className="nav-login" href="/login" onClick={() => setOpen(false)}>
+                {user.name || '회원'}님 · 내 계정
+              </Link>
+              <button
+                type="button"
+                className="nav-logout"
+                disabled={loggingOut}
+                onClick={() => {
+                  setOpen(false);
+                  void handleLogout();
+                }}
+              >
+                로그아웃
+              </button>
+            </>
+          ) : (
+            <Link className="nav-login" href="/login" onClick={() => setOpen(false)}>로그인</Link>
+          )}
         </nav>
         <div className="header-right">
           <button type="button" className="header-sub-btn" onClick={openSubscriptionModal}>
             <Sparkles size={14} />구독
           </button>
-          <Link className="login-link" href="/login">로그인</Link>
+          {user ? (
+            <div className="header-user-group">
+              <Link className="login-link user-pill" href="/login" title="내 계정 보기">
+                <span className={`provider-dot ${user.provider}`} aria-hidden="true" />
+                <span>{user.name || '회원'}님</span>
+              </Link>
+              <button
+                type="button"
+                className="header-logout-btn"
+                disabled={loggingOut}
+                onClick={() => void handleLogout()}
+              >
+                로그아웃
+              </button>
+            </div>
+          ) : (
+            <Link className="login-link" href="/login">로그인</Link>
+          )}
           <button
             ref={btn}
             className="icon-button mobile-menu"
