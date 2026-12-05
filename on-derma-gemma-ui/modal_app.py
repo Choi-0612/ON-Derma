@@ -90,6 +90,7 @@ def prepare_models():
 @app.cls(
     image=image,
     gpu="L4",
+    secrets=[modal.Secret.from_name("on-derma-oauth")],
     volumes={
         "/app/storage": storage_vol,
         "/models": models_vol,

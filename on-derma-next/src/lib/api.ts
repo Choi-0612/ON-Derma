@@ -6,9 +6,10 @@ export function saveBsti(data: SavedBsti) { try { localStorage.setItem('on-derma
 export const emptyProfile: Profile = {concerns:[],primary_concern:'',makeup_discomfort:'',skin_type:'',makeup_purpose:'',tools:[],excluded_ingredients:[],product_category:null,budget:null};
 export class JobFailedError extends Error {}
 export class ApiError extends Error { constructor(public status:number,message:string){super(message);} }
-export async function api<T>(path:string, method='GET', data?:unknown, signal?:AbortSignal):Promise<T>{
+export async function api<T>(path:string, method='GET', data?:unknown, signal?:AbortSignal, extraHeaders?:Record<string,string>):Promise<T>{
   const timeout=AbortSignal.timeout(60000);let r:Response;
-  try{r=await fetch(`/api${path}`,{method,credentials:'same-origin',cache:'no-store',signal:signal?AbortSignal.any([signal,timeout]):timeout,headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});}
+  const headers:Record<string,string>={...(data===undefined?{}:{'Content-Type':'application/json'}),...(extraHeaders||{})};
+  try{r=await fetch(`/api${path}`,{method,credentials:'same-origin',cache:'no-store',signal:signal?AbortSignal.any([signal,timeout]):timeout,headers,body:data===undefined?undefined:JSON.stringify(data)});}
   catch(e){if(timeout.aborted&&!signal?.aborted)throw new Error('응답이 늦어지고 있어요. 잠시 후 다시 시도해 주세요.');throw e;}
   if(r.status===204)return null as T;
   const body=await r.json().catch(()=>null);

@@ -42,6 +42,24 @@ def public_origin():
     return origin
 
 
+def request_matches_origin(request: Request, origin: str) -> bool:
+    if str(request.base_url).rstrip('/') == origin:
+        return True
+    if settings.frontend_base_url and settings.frontend_base_url.rstrip('/') == origin:
+        client_origin = request.headers.get('x-client-origin', '').rstrip('/')
+        hdr_origin = request.headers.get('origin', '').rstrip('/')
+        fwd_host = request.headers.get('x-forwarded-host', '').split(',')[0].strip()
+        fwd_proto = request.headers.get('x-forwarded-proto', 'https').split(',')[0].strip()
+        fwd_origin = f'{fwd_proto}://{fwd_host}' if fwd_host else ''
+        if client_origin:
+            return client_origin == origin
+        if hdr_origin:
+            return hdr_origin == origin
+        if fwd_origin:
+            return fwd_origin == origin
+    return False
+
+
 def credentials(provider):
     return getattr(settings, f'{provider}_client_id'), getattr(settings, f'{provider}_client_secret')
 
@@ -128,7 +146,7 @@ def router(factory):
         if not configured(provider):
             raise HTTPException(503, ERRORS['unavailable'])
         origin = public_origin()
-        if str(request.base_url).rstrip('/') != origin:
+        if not request_matches_origin(request, origin):
             raise HTTPException(409, ERRORS['origin'])
         state, browser, nonce = (secrets.token_urlsafe(32) for _ in range(3))
         redirect_uri = f'{origin}/api/auth/oauth/{provider}/callback'
