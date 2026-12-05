@@ -156,6 +156,8 @@ def router(factory):
             db.add(OAuthAttempt(state_hash=digest(state), provider=provider, browser_hash=digest(browser), expires_at=now() + timedelta(minutes=10), nonce=nonce, redirect_uri=redirect_uri, guest_owner=digest(guest) if guest else None))
         client_id, _ = credentials(provider)
         params = {'response_type': 'code', 'client_id': client_id, 'redirect_uri': redirect_uri, 'state': state}
+        if provider in ('kakao', 'google'):
+            params['prompt'] = 'select_account'
         if provider == 'google':
             params.update(scope='openid email profile', nonce=nonce)
         response = JSONResponse({'url': PROVIDERS[provider]['authorize'] + '?' + urlencode(params)})

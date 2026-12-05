@@ -10,7 +10,7 @@ import type {AuthResponse,OAuthProvider,SocialProvider,User} from '@/lib/types';
 // 기존 백엔드(on-derma-frontend-handoff)의 인증 API 계약에 맞춘 화면입니다.
 // 사용 엔드포인트: GET/PATCH /auth/me, POST /auth/login, POST /auth/register,
 // POST /auth/logout, GET /auth/providers, POST /auth/oauth/{provider}/start
-const socialOptions:{id:SocialProvider;name:string}[]=[{id:'kakao',name:'카카오'},{id:'naver',name:'네이버'},{id:'google',name:'Google'}];
+const socialOptions:{id:SocialProvider;name:string}[]=[{id:'kakao',name:'카카오'},{id:'google',name:'Google'}];
 const oauthErrors:Record<string,string>={
  unavailable:'간편 로그인을 준비 중입니다. 이메일 로그인으로 이용해 주세요.',
  origin:'로그인 주소가 변경되었습니다. 설정된 서비스 주소에서 다시 시도해 주세요.',
