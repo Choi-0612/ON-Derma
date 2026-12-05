@@ -7,7 +7,7 @@ export const emptyProfile: Profile = {concerns:[],primary_concern:'',makeup_disc
 export class JobFailedError extends Error {}
 export class ApiError extends Error { constructor(public status:number,message:string){super(message);} }
 export async function api<T>(path:string, method='GET', data?:unknown, signal?:AbortSignal):Promise<T>{
-  const timeout=AbortSignal.timeout(30000);let r:Response;
+  const timeout=AbortSignal.timeout(60000);let r:Response;
   try{r=await fetch(`/api${path}`,{method,credentials:'same-origin',cache:'no-store',signal:signal?AbortSignal.any([signal,timeout]):timeout,headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});}
   catch(e){if(timeout.aborted&&!signal?.aborted)throw new Error('응답이 늦어지고 있어요. 잠시 후 다시 시도해 주세요.');throw e;}
   if(r.status===204)return null as T;
@@ -20,7 +20,7 @@ export async function waitJob(job:Job, signal:AbortSignal, update?:(status:strin
   while(!signal.aborted){
     if(current.status==='completed')return current;
     if(current.status==='failed')throw new JobFailedError(current.error || '가이드 생성에 실패했어요.');
-    if(Date.now()-start>180000)throw new Error('생성이 오래 걸리고 있어요. 결과 페이지에서 다시 연결하면 같은 작업을 확인합니다.');
+    if(Date.now()-start>240000)throw new Error('생성이 오래 걸리고 있어요. 결과 페이지에서 다시 연결하면 같은 작업을 확인합니다.');
     update?.(current.status);
     await new Promise<void>((resolve,reject)=>{const t=setTimeout(()=>{signal.removeEventListener('abort',cancel);resolve();},600);function cancel(){clearTimeout(t);reject(new DOMException('Aborted','AbortError'));}signal.addEventListener('abort',cancel,{once:true});});
     signal.throwIfAborted();
