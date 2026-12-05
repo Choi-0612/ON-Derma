@@ -11,7 +11,7 @@ from sqlalchemy import delete, select, update
 from sqlalchemy.exc import IntegrityError
 
 from backend.config import settings
-from backend.db import AuthSession, Consultation, SocialIdentity, User, now
+from backend.db import Analysis, AuthSession, Consultation, Message, SocialIdentity, User, now
 
 COOKIE = 'on_derma_gemma_auth'
 MAX_AGE = 7 * 24 * 60 * 60
@@ -163,5 +163,24 @@ def router(factory):
         response.delete_cookie(COOKIE)
         response.delete_cookie('on_derma_gemma_guest')
         return {'user': None}
+
+    @routes.delete('/me')
+    def delete_account(request: Request, response: Response):
+        with factory.begin() as db:
+            user = current_user(db, request)
+            if not user:
+                raise HTTPException(401, '로그인 상태에서만 회원탈퇴를 진행할 수 있습니다.')
+            owner_hash = digest('member:' + user.id)
+            session_ids = list(db.scalars(select(Consultation.id).where(Consultation.owner == owner_hash)))
+            if session_ids:
+                db.execute(delete(Message).where(Message.session_id.in_(session_ids)))
+                db.execute(delete(Analysis).where(Analysis.session_id.in_(session_ids)))
+                db.execute(delete(Consultation).where(Consultation.id.in_(session_ids)))
+            db.execute(delete(AuthSession).where(AuthSession.user_id == user.id))
+            db.execute(delete(SocialIdentity).where(SocialIdentity.user_id == user.id))
+            db.execute(delete(User).where(User.id == user.id))
+        response.delete_cookie(COOKIE)
+        response.delete_cookie('on_derma_gemma_guest')
+        return {'deleted': True, 'user': None}
 
     return routes

@@ -105,8 +105,10 @@ def exchange_identity(provider, code, state, attempt):
                 if isinstance(subject, bool) or not isinstance(subject, int) or subject <= 0:
                     raise ValueError('Invalid Kakao ID')
                 subject = str(subject)
-                account = profile.get('kakao_account', {})
-                name = account.get('profile', {}).get('nickname') or profile.get('properties', {}).get('nickname')
+                account = profile.get('kakao_account') or {}
+                prof = account.get('profile') or {}
+                props = profile.get('properties') or {}
+                name = prof.get('nickname') or props.get('nickname')
                 email = account.get('email') if account.get('is_email_valid') is True and account.get('is_email_verified') is True else None
             else:
                 if profile.get('resultcode') != '00':
@@ -158,6 +160,8 @@ def router(factory):
         params = {'response_type': 'code', 'client_id': client_id, 'redirect_uri': redirect_uri, 'state': state}
         if provider in ('kakao', 'google'):
             params['prompt'] = 'select_account'
+        if provider == 'kakao':
+            params['scope'] = 'profile_nickname'
         if provider == 'google':
             params.update(scope='openid email profile', nonce=nonce)
         response = JSONResponse({'url': PROVIDERS[provider]['authorize'] + '?' + urlencode(params)})
@@ -187,13 +191,16 @@ def router(factory):
             identity = exchange_identity(provider, code, state, attempt)
         except (httpx.HTTPError, GoogleAuthError, ValueError, KeyError, TypeError, AttributeError):
             return failure(provider, 'provider')
-        response = RedirectResponse(settings.frontend_base_url.rstrip('/') + '/login' if settings.frontend_base_url else '/', status_code=303)
+        response = RedirectResponse(settings.frontend_base_url.rstrip('/') + '/' if settings.frontend_base_url else '/', status_code=303)
         try:
             with factory.begin() as db:
                 social = db.get(SocialIdentity, (provider, identity['subject']))
                 if social:
                     user = db.get(User, social.user_id)
-                    # Keep the local display name, including user edits, on sign-in.
+                    # Keep custom user edits, but upgrade fallback placeholder names once real nickname arrives.
+                    default_name = PROVIDERS[provider]['name'] + ' 회원'
+                    if user and (not user.name or user.name == default_name) and identity['name'] != default_name:
+                        user.name = identity['name']
                     social.email = identity['email']
                 else:
                     user = User(id=str(uuid.uuid4()), email=None, name=identity['name'], password_hash=None)

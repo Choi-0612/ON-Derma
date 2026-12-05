@@ -73,6 +73,18 @@ export default function Auth(){
   catch(e){setError((e as Error).message);}finally{setBusy(false);}
  }
 
+ async function withdraw(){
+  if(busy)return;
+  if(!window.confirm('정말 회원탈퇴 하시겠어요?\n계정 정보와 서버에 연결된 상담 기록이 즉시 삭제되며 복구할 수 없습니다.'))return;
+  setBusy(true);setError('');
+  try{
+   await api('/auth/me','DELETE');
+   setUser(null);writeCachedUser(null);writeStore(sessionKey,null);
+   try{localStorage.removeItem('on-derma-next:v1:saved');localStorage.removeItem('on-derma-next:v1:bsti');}catch{}
+   setNote('회원탈퇴가 완료되었어요.');
+  }catch(e){setError((e as Error).message);}finally{setBusy(false);}
+ }
+
  const enabled=(id:SocialProvider)=>{
   if(providersLoading||providers.length===0)return true;
   const found=providers.find(p=>p.id===id);
@@ -80,7 +92,7 @@ export default function Auth(){
  };
  const visibleSocial=socialOptions.filter(o=>enabled(o.id));
  return <div className="auth-layout container">
- <section className="auth-form">{user?<><h2>{user.name||'사용자'}님, 반가워요.</h2>{user.email&&<p>{user.email}</p>}<span className="badge">{({kakao:'카카오',naver:'네이버',google:'Google',email:'이메일'} as Record<string,string>)[user.provider]||user.provider} 계정</span><div className="auth-done"><Link className="button" href="/saved">나의 가이드 보기</Link><Link className="text-link" href="/consultation">새 가이드 만들기 <ArrowRight size={16}/></Link></div><p className="auth-local">저장한 가이드는 현재 브라우저에서만 볼 수 있어요.</p><button className="text-link auth-logout" onClick={()=>void logout()} disabled={busy}>로그아웃</button></>
+ <section className="auth-form">{user?<><h2>{user.name||'사용자'}님, 반가워요.</h2>{user.email&&<p>{user.email}</p>}<span className="badge">{({kakao:'카카오',naver:'네이버',google:'Google',email:'이메일'} as Record<string,string>)[user.provider]||user.provider} 계정</span><div className="auth-done"><Link className="button" href="/saved">나의 가이드 보기</Link><Link className="text-link" href="/consultation">새 가이드 만들기 <ArrowRight size={16}/></Link></div><p className="auth-local">저장한 가이드는 현재 브라우저에서만 볼 수 있어요.</p><div className="auth-account-footer"><button type="button" className="text-link auth-logout" onClick={()=>void logout()} disabled={busy}>로그아웃</button><span className="auth-dot" aria-hidden="true">·</span><button type="button" className="text-link auth-withdraw" onClick={()=>void withdraw()} disabled={busy}>회원탈퇴</button></div></>
  :<><h1>내 가이드 이어보기</h1><p className="auth-sub">비밀번호를 따로 저장하지 않고 카카오 또는 Google 계정으로 안전하게 로그인해요.</p>
  <div className="social-stack">{visibleSocial.map(o=><button type="button" className={`social-login ${o.id}`} key={o.id} disabled={busy} onClick={()=>void social(o.id)}><SocialIcon id={o.id}/><span>{o.name}로 계속하기</span></button>)}</div>
  <Link className="auth-skip" href="/consultation">로그인 없이 새 가이드 만들기</Link></>}

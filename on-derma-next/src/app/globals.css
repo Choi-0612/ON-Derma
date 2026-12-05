@@ -624,7 +624,11 @@ label.option-card,label.chip-option{cursor:pointer}
 .field-summary{margin-top:8px;font-size:13px;line-height:20px;color:var(--blue-dark)}
 .auth-done{display:flex;align-items:center;gap:12px;margin-top:24px}
 .auth-local{margin-top:12px!important;font-size:13px;line-height:20px;color:var(--subtle)}
-.auth-logout{align-self:flex-start;margin-top:16px;color:var(--muted)}
+.auth-account-footer{display:flex;align-items:center;gap:10px;margin-top:16px}
+.auth-logout{color:var(--muted)}
+.auth-dot{color:var(--subtle);font-size:13px}
+.auth-withdraw{color:#dc2626;font-size:14px}
+.auth-withdraw:hover:not(:disabled){color:#b91c1c}
 
 /* Round 13: tablet home (601-860), save button, auth done on mobile */
 @media(min-width:601px) and (max-width:860px){

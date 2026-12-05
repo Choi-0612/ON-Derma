@@ -99,7 +99,7 @@ def test_separate_frontend_receives_oauth_success_and_failure(client, oauth_conf
     params = start(client, provider, provider_http)
     response = finish(client, provider, params)
     assert response.status_code == 303
-    assert response.headers['location'] == 'http://127.0.0.1:3000/login'
+    assert response.headers['location'] == 'http://127.0.0.1:3000/'
     assert client.get('/api/auth/me').json()['user']['provider'] == provider
     response = finish(client, provider, params)
     assert response.headers['location'] == 'http://127.0.0.1:3000/login?oauth_error=state'
@@ -273,3 +273,29 @@ def test_custom_nickname_is_preserved_when_provider_name_changes(client, oauth_c
     restored = client.get('/api/auth/me').json()['user']
     assert restored['id'] == original['id']
     assert restored['name'] == '온더마닉네임'
+
+
+def test_placeholder_nickname_upgrades_on_next_login_and_account_can_withdraw(client, profile, oauth_config, provider_http):
+    provider_http['name'] = None
+    params = start(client, 'kakao', provider_http)
+    assert params['scope'] == 'profile_nickname'
+    assert finish(client, 'kakao', params).status_code == 303
+    assert client.get('/api/auth/me').json()['user']['name'] == '카카오 회원'
+
+    # Subsequent login after Kakao nickname consent upgrades placeholder to real nickname.
+    client.post('/api/auth/logout')
+    provider_http['name'] = '경섭'
+    assert finish(client, 'kakao', start(client, 'kakao', provider_http)).status_code == 303
+    assert client.get('/api/auth/me').json()['user']['name'] == '경섭'
+
+    sid = client.post('/api/sessions').json()['id']
+    client.patch(f'/api/sessions/{sid}/profile', json=profile.model_dump())
+
+    res = client.delete('/api/auth/me')
+    assert res.status_code == 200 and res.json()['deleted'] is True
+    assert client.get('/api/auth/me').json()['user'] is None
+    assert client.get(f'/api/sessions/{sid}').status_code == 404
+    with client.app.state.factory() as db:
+        assert db.scalar(select(func.count()).select_from(User)) == 0
+        assert db.scalar(select(func.count()).select_from(SocialIdentity)) == 0
+        assert db.scalar(select(func.count()).select_from(AuthSession)) == 0

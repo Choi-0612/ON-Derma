@@ -116,7 +116,7 @@ class OnDermaService:
             response = await call_next(request)
             path = request.url.path
             if path.startswith("/api/auth/") and (
-                path.endswith("/callback") or request.method in ("POST", "PATCH")
+                path.endswith("/callback") or request.method in ("POST", "PATCH", "DELETE")
             ):
                 try:
                     storage_vol.commit()
