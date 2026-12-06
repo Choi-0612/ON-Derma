@@ -1,10 +1,10 @@
 <div align="center">
-  <h1>💧 ON.Derma (온더마) :<br />맞춤형 메이크업 가이드 · 올리브영 제품 추천 AI 웹서비스</h1>
+  <h1>💧 ON.Derma (온더마) :<br />내 피부 고민에서 시작하는 AI 맞춤형 메이크업 가이드</h1>
   <div align="center" style="margin: 18px 0 20px 0">
     <img src="on-derma-next/public/assets/on-derma-logo.png" width="380" alt="ON.Derma Logo">
   </div>
-  <p><b>Personalized Makeup Routine Guide &amp; OliveYoung Product Recommendation Service</b></p>
-  <p>2D 실사 캔버스 체험 · 얼굴 부위 맵 6문항 문진 · BSTI 16유형 진단 · Gemma 4 12B RAG · 올리브영 제품 추천</p>
+  <p><b>AI Personalized Makeup Guide &amp; Skincare Product Recommendation Service</b></p>
+  <p>2D 실사 메이크업 직접 체험 · 얼굴 부위 맵 6문항 문진 · 보유 도구별 4단계 바르는 순서 · 스킨케어 성분 및 올리브영 제품 추천</p>
   <br />
   <p>
     <a href="https://on-derma.vercel.app">
@@ -65,24 +65,24 @@
 
 ## 2. 프로젝트 개요 및 아키텍처
 
-### 2.1. 기획 배경 — 우리가 파고든 구매 직전의 순간
-- 뷰티 유튜버가 피부타입별 추천 성분·제품 영상을 올리면 시청자는 올리브영 상품 페이지로 이동하지만, 결제 직전 **"이 제품이 진짜 내 피부 고민·기피 성분·예산에 맞는 게 맞나?"** 확신이 서지 않아 **유튜브 → 화해(성분 조회) → 올리브영(가격·기획세트 확인)** 3단계 분리 탐색을 반복합니다.
-- **ON.Derma**는 6문항 문진과 BSTI 피부유형 진단만으로 **4단계 메이크업 바르는 순서 → 근거 성분 → 올리브영 제품 추천·비교**까지 한 흐름으로 끝내는 개인화 웹서비스입니다.
+### 2.1. 기획 배경 — 내 피부에 맞는 메이크업 가이드에서 제품 추천까지
+- 여드름·붉은기(홍조)·민감성·모공 고민이 있는 사용자는 화장할 때마다 **코 옆 들뜸·볼 각질 부각·오후 유분 무너짐**을 겪지만, 기존 뷰티 앱은 성분 조회나 후기 위주라 **내 피부 타입과 보유 도구(퍼프·브러시·손)에 맞춘 구체적인 바르는 순서와 밀착 방법**을 제공하지 못합니다.
+- **ON.Derma**는 2D 실사 메이크업 체험과 6문항 문진·BSTI 16유형 진단을 바탕으로 **맞춤형 4단계 메이크업 가이드(바르는 순서·양 조절·도구 사용법)**를 핵심으로 생성하고, 이어서 함께 쓰면 좋은 근거 성분과 **올리브영 스킨케어 제품 추천·비교**까지 한 흐름으로 연결하는 웹서비스입니다.
 
 ### 2.2. 전체 서비스 파이프라인
 
 ```mermaid
 graph LR
-    A["🎨 2D 실사 체험 &<br/>6문항 문진 · BSTI"] --> B["⚡ Vercel<br/>Next.js 16 (/api 프록시)"]
+    A["🎨 2D 실사 메이크업 체험<br/>6문항 문진 · BSTI"] --> B["⚡ Vercel<br/>Next.js 16 (/api 프록시)"]
     B --> C["🔐 카카오 · Google<br/>OAuth 2.0 인증"]
-    B --> D["🔍 ChromaDB RAG<br/>정제 지식 13,107건"]
-    D --> E["🧠 Modal L4 GPU<br/>Gemma 4 12B (4-bit)"]
-    E --> F["🛠️ Antigravity CLI<br/>누락 루틴·성분 보완"]
-    F --> G["✅ Python 결정론적 매칭<br/>올리브영 제품 추천 (58건)"]
-    G --> H["📋 3탭 리포트 &<br/>최대 3개 제품 비교"]
+    B --> D["🔍 ChromaDB RAG<br/>전문가 지식 13,107건"]
+    D --> E["🧠 Modal L4 GPU<br/>Gemma 4 12B 메이크업 가이드"]
+    E --> F["🛠️ Antigravity CLI<br/>4단계 루틴·성분 보완"]
+    F --> G["🧴 올리브영 제품 추천<br/>예산·기피성분 매칭"]
+    G --> H["📋 3탭 리포트<br/>바르는 순서 · 성분 · 제품"]
 ```
 
-> ⚠️ 본 서비스는 의학적 진단이나 치료가 아닌 **메이크업·스킨케어 정보 제공 및 제품 추천** 목적입니다.
+> ⚠️ 본 서비스는 의학적 진단이나 치료가 아닌 **맞춤형 메이크업 가이드 및 스킨케어 제품 추천** 목적입니다.
 
 <br />
 
@@ -232,7 +232,7 @@ graph LR
   <tbody>
     <tr>
       <td align="center"><b>핵심 초점</b></td>
-      <td align="left"><b>메이크업 순서 + 성분 근거 + 올리브영 제품 추천 통합</b></td>
+      <td align="left"><b>피부 고민·도구별 맞춤형 메이크업 가이드 + 성분·올리브영 제품 추천</b></td>
       <td align="left">전성분 주의성분·EWG 조회 및 랭킹</td>
       <td align="left">소비자 실사용 리뷰·평점 기반 랭킹</td>
       <td align="left">매장 기기·앱 카메라 피부 점수 측정</td>
