@@ -1,10 +1,10 @@
 <div align="center">
-  <h1>💧 ON.Derma (온더마) :<br />맞춤형 메이크업 가이드 · 올리브영 본품 전성분 검증 AI 웹서비스</h1>
+  <h1>💧 ON.Derma (온더마) :<br />맞춤형 메이크업 가이드 · 올리브영 제품 추천 AI 웹서비스</h1>
   <div align="center" style="margin: 18px 0 20px 0">
     <img src="on-derma-next/public/assets/on-derma-logo.png" width="380" alt="ON.Derma Logo">
   </div>
-  <p><b>Personalized Makeup Routine Guide &amp; OliveYoung Skincare Ingredient Verification Service</b></p>
-  <p>2D 실사 캔버스 체험 · 얼굴 부위 맵 6문항 문진 · BSTI 16유형 진단 · Gemma 4 12B RAG · 올리브영 순수 본품 전성분 대조</p>
+  <p><b>Personalized Makeup Routine Guide &amp; OliveYoung Product Recommendation Service</b></p>
+  <p>2D 실사 캔버스 체험 · 얼굴 부위 맵 6문항 문진 · BSTI 16유형 진단 · Gemma 4 12B RAG · 올리브영 제품 추천</p>
   <br />
   <p>
     <a href="https://on-derma.vercel.app">
@@ -67,7 +67,7 @@
 
 ### 2.1. 기획 배경 — 우리가 파고든 구매 직전의 순간
 - 뷰티 유튜버가 피부타입별 추천 성분·제품 영상을 올리면 시청자는 올리브영 상품 페이지로 이동하지만, 결제 직전 **"이 제품이 진짜 내 피부 고민·기피 성분·예산에 맞는 게 맞나?"** 확신이 서지 않아 **유튜브 → 화해(성분 조회) → 올리브영(가격·기획세트 확인)** 3단계 분리 탐색을 반복합니다.
-- **ON.Derma**는 6문항 문진과 BSTI 피부유형 진단만으로 **4단계 메이크업 바르는 순서 → 근거 성분 → 올리브영 순수 본품 전성분 교차 검증·비교**까지 한 흐름으로 끝내는 개인화 웹서비스입니다.
+- **ON.Derma**는 6문항 문진과 BSTI 피부유형 진단만으로 **4단계 메이크업 바르는 순서 → 근거 성분 → 올리브영 제품 추천·비교**까지 한 흐름으로 끝내는 개인화 웹서비스입니다.
 
 ### 2.2. 전체 서비스 파이프라인
 
@@ -78,11 +78,11 @@ graph LR
     B --> D["🔍 ChromaDB RAG<br/>정제 지식 13,107건"]
     D --> E["🧠 Modal L4 GPU<br/>Gemma 4 12B (4-bit)"]
     E --> F["🛠️ Antigravity CLI<br/>누락 루틴·성분 보완"]
-    F --> G["✅ Python 결정론적 검증<br/>올리브영 순수 본품 58건"]
+    F --> G["✅ Python 결정론적 매칭<br/>올리브영 제품 추천 (58건)"]
     G --> H["📋 3탭 리포트 &<br/>최대 3개 제품 비교"]
 ```
 
-> ⚠️ 본 서비스는 의학적 진단이나 치료가 아닌 **메이크업·스킨케어 정보 제공 및 전성분 교차 검증** 목적입니다.
+> ⚠️ 본 서비스는 의학적 진단이나 치료가 아닌 **메이크업·스킨케어 정보 제공 및 제품 추천** 목적입니다.
 
 <br />
 
@@ -156,8 +156,8 @@ graph LR
       <td align="left">ChromaDB RAG · Gemma 4 12B · Antigravity CLI</td>
     </tr>
     <tr>
-      <td align="center">🧴 올리브영 본품 대조</td>
-      <td align="left">기획세트 증정품 오염(42건)을 제거한 순수 본품 전성분·예산·제형 코드 검증 및 1초 미만 재조회</td>
+      <td align="center">🧴 올리브영 제품 추천</td>
+      <td align="left">기획세트 증정품 오염(42건)을 제외한 순수 본품 전성분·예산·제형 매칭 및 1초 미만 즉시 재탐색</td>
       <td align="left">SQLite · 결정론적 Python 매칭 엔진</td>
     </tr>
     <tr>
@@ -232,7 +232,7 @@ graph LR
   <tbody>
     <tr>
       <td align="center"><b>핵심 초점</b></td>
-      <td align="left"><b>메이크업 순서 + 성분 근거 + 본품 전성분 교차 검증 통합</b></td>
+      <td align="left"><b>메이크업 순서 + 성분 근거 + 올리브영 제품 추천 통합</b></td>
       <td align="left">전성분 주의성분·EWG 조회 및 랭킹</td>
       <td align="left">소비자 실사용 리뷰·평점 기반 랭킹</td>
       <td align="left">매장 기기·앱 카메라 피부 점수 측정</td>
@@ -384,7 +384,7 @@ graph LR
     <p><b>05. 3탭 AI 리포트 ② 문헌 근거 기반 추천 스킨케어 성분</b></p>
     <img src="docs/assets/readme/05_guide_ingredients.png" width="88%" alt="추천 스킨케어 성분" />
     <br /><br />
-    <p><b>06. 3탭 AI 리포트 ③ 올리브영 TOP 100 순수 본품 전성분 대조·비교</b></p>
+    <p><b>06. 3탭 AI 리포트 ③ 올리브영 TOP 100 제품 추천·비교</b></p>
     <img src="docs/assets/readme/06_guide_products.png" width="88%" alt="올리브영 본품 추천 비교" />
     <br /><br />
     <p><b>07. Free(0원) / ON.Derma Plus(월 1,900원) 구독 요금제 모달</b></p>
