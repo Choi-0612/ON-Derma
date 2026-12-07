@@ -458,28 +458,12 @@ ON-Derma/
 └── docs/assets/readme/            # 실서버 시연 스크린샷 에셋
 ```
 
-### 9.2. 로컬 실행 및 대용량 에셋 배치
-GitHub 파일 용량 제한(100 MB) 때문에 모델 가중치와 벡터 DB는 별도 다운로드·재구축합니다.
+### 9.2. 실서비스 이용 및 클라우드 배포 (Vercel + Modal)
 
-```bash
-# 1. 로컬 모델 다운로드 (macOS Apple Silicon MLX 기준, 약 6.3 GB)
-pip install -U huggingface_hub
-huggingface-cli download mlx-community/gemma-4-12B-it-4bit \
-  --local-dir on-derma-gemma-ui/models/gemma-4-12B-it-4bit
+별도의 로컬 모델 설치 없이 아래 배포 주소에서 바로 전체 기능(2D 체험 · 6문항 문진 · BSTI 진단 · AI 가이드 · 올리브영 제품 추천 · 카카오/Google 로그인)을 이용할 수 있습니다.
 
-# 2. 백엔드 환경 설정 및 ChromaDB 인덱스 재구축
-cd on-derma-gemma-ui
-cp .env.example .env   # AI_ENABLED=true 및 OAuth 키 설정
-bash scripts/setup.sh
-.venv/bin/python -m scripts.build_index --rebuild
+- **실서비스 바로가기**: https://on-derma.vercel.app
 
-# 3. 프론트엔드 설치 및 통합 실행 (Frontend :3000 + Backend :8010)
-cd ../on-derma-next
-npm install
-npm run start:local
-```
-
-### 9.3. 클라우드 배포 (Modal + Vercel)
 ```bash
 # 1. Modal GPU 백엔드 배포 (사전 Secret: on-derma-oauth, Volume: on-derma-storage / on-derma-models)
 modal deploy on-derma-gemma-ui/modal_app.py
@@ -488,6 +472,30 @@ modal deploy on-derma-gemma-ui/modal_app.py
 cd on-derma-next
 vercel deploy --prod --build-env API_ORIGIN=https://<your-modal-endpoint>.modal.run
 ```
+
+<details>
+  <summary><b>개발자용 로컬 실행 안내 (선택 · Apple Silicon macOS)</b></summary>
+
+  GitHub 파일 용량 제한(100 MB)으로 인해 로컬에서 직접 모델을 구동할 경우에만 별도로 가중치와 벡터 인덱스를 준비합니다.
+
+  ```bash
+  # 1. 모델 다운로드 (mlx-community/gemma-4-12B-it-4bit, 약 6.3 GB)
+  pip install -U huggingface_hub
+  huggingface-cli download mlx-community/gemma-4-12B-it-4bit \
+    --local-dir on-derma-gemma-ui/models/gemma-4-12B-it-4bit
+
+  # 2. 백엔드 설정 및 ChromaDB 인덱스 재구축
+  cd on-derma-gemma-ui
+  cp .env.example .env
+  bash scripts/setup.sh
+  .venv/bin/python -m scripts.build_index --rebuild
+
+  # 3. 프론트엔드 + 백엔드 개발 실행
+  cd ../on-derma-next
+  npm install
+  npm run start:local
+  ```
+</details>
 
 <br />
 

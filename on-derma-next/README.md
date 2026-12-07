@@ -1,53 +1,50 @@
-# ON.Derma Next.js 신규 프론트
+# ON.Derma Frontend (`on-derma-next`)
 
-기존 Vite 프로젝트를 보존하고 별도로 제작한 Next.js App Router + TypeScript 프론트입니다.
+**ON.Derma (온더마)** 의 Next.js 16 (App Router) + React 19 + TypeScript 프로덕션 웹 프론트엔드입니다.  
+현재 **Vercel**에 배포되어 있으며, `/api/:path*` 리버스 프록시를 통해 **Modal Serverless L4 GPU** 백엔드와 단일 오리진 쿠키로 통신합니다.
 
-## 이 프로젝트에서 실제 Gemma와 함께 실행
+- **실서비스 URL**: https://on-derma.vercel.app
+- **디자인 시스템**: 클린 블루(Clean Blue) 기반 반응형 웹 UI
 
-이 폴더에서 `npm run start:local`을 실행합니다. 의존성이 없으면 설치하고, 새 프론트를 빌드한 뒤 인접한 `on-derma-gemma-ui` 백엔드와 함께 실행합니다. 원본 `on-derma-gemma` 및 기존 Vite 프론트는 그대로 둡니다.
+---
 
-- 접속 주소: http://127.0.0.1:3000
-- 백엔드: http://127.0.0.1:8010 (`on-derma-gemma-ui`의 DB·모델·.env 사용)
-- http://127.0.0.1:3000/api/health 의 `ai`가 `ready`이면 실제 생성이 가능합니다.
-- 터미널에서 Ctrl+C를 누르면 두 서버를 함께 종료합니다. 이미 3000/8010 포트에 서버가 있으면 종료 후 실행합니다.
-- 같은 브라우저 쿠키를 사용하도록 `localhost` 대신 위의 `127.0.0.1` 주소로 접속합니다.
-- 실행 명령은 `FRONTEND_BASE_URL=http://127.0.0.1:3000`을 백엔드에 전달하여 OAuth 성공·실패 후 새 로그인 화면으로 복귀시킵니다. 기존 OAuth 콜백 주소(8010)는 유지하므로 제공자에 등록한 주소를 바꾸지 않습니다. 외부 제공자 계정으로 최종 로그인하는 절차는 별도 확인이 필요합니다.
-- 최초 백엔드 설치와 모델·인덱스 준비는 `on-derma-gemma-ui`의 설정을 따릅니다. 이 명령은 모델이나 DB를 새로 만들지 않습니다.
+## 주요 라우트 구성
 
-## 실행
+| 경로 | 기능 설명 |
+| :--- | :--- |
+| `/` | 2D 실사 캔버스 4단계 메이크업 직접 체험 히어로 (`PhotoFaceScene`) 및 서비스 안내 |
+| `/consultation` | 얼굴 부위 맵(`FaceZoneMap`) 기반 6문항 피부·화장 습관 맞춤 문진 |
+| `/skin-type` | 바우만 4축(유수분·민감도·색소·탄력) 16문항 실시간 진단 및 BSTI 16유형 캐릭터 해설 |
+| `/guide/[id]` | 3탭 AI 리포트([바르는 순서 · 추천 성분 · 제품 비교]), 추가 Q&A 패널, 최대 3개 본품 비교 |
+| `/guide/demo` | AI 모델 호출 없이 화면 흐름을 즉시 확인할 수 있는 예시 리포트 |
+| `/saved` | 브라우저에 저장된 가이드(최대 7건) 및 BSTI 진단 이력 관리 |
+| `/login` | 카카오·Google OAuth 2.0 전용 간편 로그인, 내 계정 관리 및 회원탈퇴 |
 
-Node.js 20.9 이상에서 이 폴더로 이동한 뒤 실행합니다.
+---
+
+## 환경 변수 및 리버스 프록시
+
+`next.config.ts`의 `rewrites()`는 빌드 시 `API_ORIGIN`을 읽어 모든 `/api/:path*` 요청을 백엔드로 중계합니다.
+
+- **프로덕션 (`Vercel`)**: `API_ORIGIN=https://<your-modal-endpoint>.modal.run`
+- **API 타임아웃**: 서버리스 GPU 콜드 스타트를 고려해 단일 요청 `60초`, 가이드 생성 작업 폴링 `240초`로 설정 (`src/lib/api.ts`)
+
+---
+
+## 프로덕션 배포 (Vercel)
 
 ```bash
+cd on-derma-next
 npm install
-npm run dev
+vercel deploy --prod --build-env API_ORIGIN=https://<your-modal-endpoint>.modal.run
 ```
 
-접속: http://localhost:3000
+<details>
+  <summary><b>개발용 서버 단독 실행 (선택)</b></summary>
 
-- `/`: 신규 랜딩 페이지
-- `/consultation?mode=demo`: 서버 없이 6단계 문진 체험
-- `/guide/demo`: 예시 가이드, 성분, 가상 제품 조회·비교·저장
-- `/skin-type?mode=demo`: 16문항 화면 체험(판정 없음)
-- `/saved`: 브라우저 저장 가이드(실제·데모 분리 표시)
-- `/login`: 기존 백엔드 인증 API 연결용 화면
-
-## 디자인
-
-비즈고에서 추출한 큰 제목·여백·단정한 버튼을 참고하고 ON.Derma 초록색과 기존 캐릭터를 유지했습니다. 원본 사이트의 로고·이미지·코드는 사용하지 않았습니다. 랜딩/문진/리포트 레이아웃을 분리하고 모바일 대응, 키보드 탭 이동, 포커스 표시, 모션 감소 설정을 포함했습니다.
-
-## API
-
-`API_ORIGIN` 기본값은 `http://127.0.0.1:8010`이며 `/api` 접두사를 유지해 중계합니다. 별도 호스트인 경우 실행·빌드 전에 환경변수를 설정하세요. 기존 백엔드는 이 폴더에 포함하지 않았습니다. 생성 작업은 클릭 핸들러에서 생성하고 작업 ID를 저장해 폴링하며, 실패 시 데모로 자동 전환하지 않습니다. 실제 인증·OAuth·쿠키 및 결과 스키마는 백엔드와 연결해 통합 검증이 필요합니다.
-
-## 데모 및 저장 주의
-
-데모는 명시적 예시이며 로컬 모델을 실행하지 않습니다. 제품은 가상 이름·가격이고 구매 링크가 없습니다. 피부유형 데모는 자체 작성한 체험용 문항으로 유형을 판정하지 않습니다. 결과 저장에는 피부 문진이 포함되며 이 브라우저에만 보관됩니다. 공용 기기 사용 시 저장하지 말고 보관한 결과는 삭제하세요.
-
-## 검증 상태
-
-2026-11-15 macOS에서 의존성 설치·타입 검사·프로덕션 빌드와 실제 `gemma-ui` 백엔드 연결을 확인했습니다. 브라우저에서 실제 Gemma 가이드 생성, 제품 조회·비교·저장·복원 및 추가 질문을 완료했습니다. 검증 범위와 제한은 [실제 연동 기록](docs/integration-2026-11-15.md)에 정리했습니다. 이전 Windows 데모·mock 검증 기록은 `VALIDATION.log`에 있습니다. 외부 제공자 계정으로 OAuth 최종 로그인을 완료하는 절차는 아직 확인하지 않았습니다.
-
-## Claude 검토 범위
-
-사용자 요청에 따라 Claude Code Review로 설계·코드 경계를 검토받았습니다. 보조 도구가 로컬 경로에 접근하지 못했음을 명시했으므로, 코드 전체를 읽고 검증한 검토로 간주하지 않았습니다. 실제 파일 작성과 원본 타입 대조는 주 작업 환경에서 진행했습니다.
+  ```bash
+  cd on-derma-next
+  npm install
+  API_ORIGIN=https://<your-modal-endpoint>.modal.run npm run dev
+  ```
+</details>

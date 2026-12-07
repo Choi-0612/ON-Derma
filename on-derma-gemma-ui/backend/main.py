@@ -88,7 +88,7 @@ def create_app(db_path=None, pipeline_factory=None, ai_enabled=None):
             runtime["state"] = "ready"
         except Exception as exc:
             runtime["state"] = "failed"
-            runtime["error"] = f"로컬 AI 준비 실패: {type(exc).__name__}: {str(exc)[:300]}"
+            runtime["error"] = f"AI 엔진 준비 실패: {type(exc).__name__}: {str(exc)[:300]}"
 
     @asynccontextmanager
     async def lifespan(app):
@@ -112,7 +112,7 @@ def create_app(db_path=None, pipeline_factory=None, ai_enabled=None):
 
     def ready():
         if runtime["state"] not in ("ready", "loading"):
-            raise HTTPException(503, "로컬 AI가 준비되지 않았습니다. 데이터 인덱스와 모델 설정을 확인해 주세요.")
+            raise HTTPException(503, "AI 엔진이 준비되지 않았습니다. 잠시 후 다시 시도해 주세요.")
 
     def active(db, session_id):
         return db.scalar(select(Analysis).where(Analysis.session_id == session_id, Analysis.status.in_(["queued", "running"])))
@@ -138,7 +138,7 @@ def create_app(db_path=None, pipeline_factory=None, ai_enabled=None):
                 row.status = "running"
                 profile = Profile.model_validate(row.profile)
             if runtime["state"] != "ready" or runtime["pipeline"] is None:
-                raise ValueError(runtime["error"] or "로컬 AI 준비에 실패했습니다. 잠시 후 다시 시도해 주세요.")
+                raise ValueError(runtime["error"] or "AI 엔진 준비에 실패했습니다. 잠시 후 다시 시도해 주세요.")
             pipe = runtime["pipeline"]
             if question:
                 progress("가이드와 확인된 제품 정보를 바탕으로 답변하고 있어요")
@@ -218,7 +218,7 @@ def create_app(db_path=None, pipeline_factory=None, ai_enabled=None):
                 row = db.get(Analysis, job_id)
                 if row:
                     row.status = "failed"
-                    row.error = str(exc)[:500] if isinstance(exc, ValueError) else f"처리에 실패했습니다 ({type(exc).__name__}). 로컬 실행 환경을 확인하고 다시 시도해 주세요."
+                    row.error = str(exc)[:500] if isinstance(exc, ValueError) else f"처리에 실패했습니다 ({type(exc).__name__}). 잠시 후 다시 시도해 주세요."
 
     @app.get("/api/health")
     def health():

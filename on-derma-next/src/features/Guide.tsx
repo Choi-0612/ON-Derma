@@ -56,7 +56,7 @@ export default function Guide({id}:{id:string}){
  }catch(e){if(c.signal.aborted)return;if(e instanceof JobFailedError){writeStore(storageKey(mode,`job:${id}`),null);setProductError('제품 후보를 불러오지 못했어요. 기존 가이드는 그대로 유지돼요.');}else setProductError((e as Error).message);}finally{busyLock.current=false;setBusy(false);}}
  async function ask(){if(!result||!question.trim()||busyLock.current)return;busyLock.current=true;setBusy(true);setError('');const text=question.trim();const c=new AbortController();operation.current?.abort();operation.current=c;try{
  let answer:string;
- if(mode==='demo')answer=`‘${text}’라는 질문이 입력됐어요. 데모는 추가 질문의 화면 동작만 보여주며 실제 답변을 생성하지 않습니다. 실제 분석은 API와 로컬 모델을 연결한 뒤 사용할 수 있어요.`;
+ if(mode==='demo')answer=`‘${text}’라는 질문이 입력됐어요. 데모는 추가 질문의 화면 동작만 보여주며 실제 답변을 생성하지 않습니다. 실제 분석은 문진을 완료해 AI 가이드를 생성한 뒤 사용할 수 있어요.`;
  else{const job=await api<Job>(`/sessions/${encodeURIComponent(id)}/messages?saved=1`,'POST',{content:text},c.signal);const finished=await waitJob(job,c.signal,setStatus);const payload=finished.result as {answer?:string}|null;
  // 기존 백엔드는 답변을 세션 메시지로 저장하므로, 작업 결과에 답변이 없으면 세션의 마지막 답변을 읽습니다.
  if(payload?.answer)answer=payload.answer;else{const s=await api<Session>(`/sessions/${encodeURIComponent(id)}`,'GET',undefined,c.signal);answer=s.messages.filter(m=>m.role==='assistant').at(-1)?.content||'서버가 답변 텍스트를 반환하지 않았어요.';}}
